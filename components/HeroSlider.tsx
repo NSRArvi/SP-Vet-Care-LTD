@@ -42,7 +42,7 @@ export default function HeroSlider() {
     >
       <div className="relative w-full overflow-hidden bg-[#073B75]">
         {/* Slides Container */}
-        <div className="relative w-full h-[500px] md:h-[550px] overflow-hidden">
+        <div className="relative w-full h-[560px] md:h-[620px] overflow-hidden">
           {HERO_SLIDES.map((slide, idx) => {
             const isActive = idx === currentSlide;
             return (
@@ -62,7 +62,8 @@ export default function HeroSlider() {
                   referrerPolicy="no-referrer"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#073B75]/95 via-[#073B75]/65 to-[#073B75]/20" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#073B75]/95 via-[#073B75]/55 to-transparent" />
+                <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#061C35]/60 via-[#061C35]/25 to-transparent" />
               </div>
             );
           })}
@@ -102,7 +103,7 @@ export default function HeroSlider() {
           </div>
 
           {/* Slider Controls (Prev / Next) */}
-          <div className="absolute top-5 right-5 md:top-6 md:right-8 flex items-center gap-2 z-20">
+          <div className="absolute top-24 right-5 md:top-24 md:right-8 flex items-center gap-2 z-20">
             <button
               type="button"
               onClick={() => goToSlide(currentSlide - 1)}
