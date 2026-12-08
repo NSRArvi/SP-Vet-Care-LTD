@@ -1,8 +1,10 @@
 import React from 'react';
 import { ShieldPlus } from 'lucide-react';
-import { PRODUCT_CATEGORIES } from '@/lib/vet-data';
+import { COMPANY_CONTACT, VACCINE_PRODUCTS } from '@/lib/vet-data';
 
 export default function Footer() {
+  const featuredProducts = VACCINE_PRODUCTS.slice(0, 6);
+
   return (
     <footer className="bg-[#073B75] text-white pt-16 pb-10">
       <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col gap-12">
@@ -14,11 +16,11 @@ export default function Footer() {
                 <ShieldPlus className="w-5 h-5" aria-hidden="true" />
               </div>
               <span className="font-[var(--font-display)] text-[18px] font-semibold text-white">
-                SP Vet Care Limited
+                {COMPANY_CONTACT.companyName}
               </span>
             </div>
             <p className="text-[14px] leading-[1.6] text-white/85 max-w-sm">
-              Advancing animal health, veterinary healthcare, and livestock nutrition solutions across Bangladesh through scientific quality and dependable distribution.
+              Since 2000, enhancing animal health and well-being across Bangladesh with contemporary, affordable veterinary vaccines and strict +2°C to +8°C cold-chain integrity.
             </p>
           </div>
 
@@ -37,18 +39,18 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <a href="#leadership" className="text-[14px] text-white/80 hover:text-white transition-colors">
+                  Board &amp; CEO
+                </a>
+              </li>
+              <li>
                 <a href="#products" className="text-[14px] text-white/80 hover:text-white transition-colors">
                   Products
                 </a>
               </li>
               <li>
-                <a href="#partners" className="text-[14px] text-white/80 hover:text-white transition-colors">
-                  Partners
-                </a>
-              </li>
-              <li>
-                <a href="#knowledge" className="text-[14px] text-white/80 hover:text-white transition-colors">
-                  Resources
+                <a href="#supply-chain" className="text-[14px] text-white/80 hover:text-white transition-colors">
+                  Cold Chain
                 </a>
               </li>
               <li>
@@ -59,19 +61,19 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Product Categories */}
+          {/* Featured Vaccines */}
           <div className="lg:col-span-3 flex flex-col gap-3">
             <h4 className="text-[13px] font-semibold tracking-wider text-white/95">
-              Product Categories
+              Featured Vaccines
             </h4>
             <ul className="flex flex-col gap-2">
-              {PRODUCT_CATEGORIES.map((category) => (
-                <li key={category.id}>
+              {featuredProducts.map((product) => (
+                <li key={product.id}>
                   <a
                     href="#products"
                     className="text-[14px] text-white/80 hover:text-white transition-colors"
                   >
-                    {category.title}
+                    {product.name.split(' — ')[0]}
                   </a>
                 </li>
               ))}
@@ -80,12 +82,21 @@ export default function Footer() {
 
           {/* Contact Details */}
           <div className="lg:col-span-3 flex flex-col gap-3">
-            <h4 className="text-[13px] font-semibold tracking-wider text-white/95">Head Office</h4>
+            <h4 className="text-[13px] font-semibold tracking-wider text-white/95">Our Offices</h4>
             <p className="text-[14px] leading-[1.6] text-white/85">
-              382, H/3 E Nakhalpara Rd, Dhaka 1215, Bangladesh
+              <span className="font-semibold text-white">Company Office:</span>{' '}
+              {COMPANY_CONTACT.companyOffice.address}
             </p>
-            <p className="text-[14px] text-white/85 tabular-nums">Tel: +880 2-3429830440</p>
-            <p className="text-[14px] text-white/85">Email: info@spvet-bd.com</p>
+            <p className="text-[14px] leading-[1.6] text-white/85">
+              <span className="font-semibold text-white">Head Office:</span>{' '}
+              {COMPANY_CONTACT.headOffice.address}
+            </p>
+            <p className="text-[14px] text-white/85 tabular-nums">
+              Tel: {COMPANY_CONTACT.phones.join(', ')}
+            </p>
+            <p className="text-[14px] text-white/85">
+              Email: {COMPANY_CONTACT.emails.join(' / ')}
+            </p>
           </div>
         </div>
 
@@ -94,8 +105,8 @@ export default function Footer() {
             © 2026 SP Vet Care Limited. All rights reserved.
           </span>
           <div className="flex items-center gap-5">
-            <a href="#contact" className="text-[14px] text-white/80 hover:text-white transition-colors">
-              Partner Desk
+            <a href="#supply-chain" className="text-[14px] text-white/80 hover:text-white transition-colors">
+              Cold Chain (+2°C to +8°C)
             </a>
             <a href="#knowledge" className="text-[14px] text-white/80 hover:text-white transition-colors">
               Technical Briefs

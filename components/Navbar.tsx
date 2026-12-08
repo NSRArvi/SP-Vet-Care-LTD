@@ -6,9 +6,9 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
 const NAV_LINKS = [
   { href: '#about', label: 'About Us' },
+  { href: '#leadership', label: 'Leadership' },
   { href: '#products', label: 'Products' },
-  { href: '#partners', label: 'Partners' },
-  { href: '#knowledge', label: 'Resources' },
+  { href: '#supply-chain', label: 'Cold Chain' },
   { href: '#contact', label: 'Contact' },
 ];
 

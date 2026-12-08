@@ -2,10 +2,10 @@
 
 import React, { useState } from 'react';
 import { Check, Copy, Mail, MapPin, Phone, Send } from 'lucide-react';
-import { PRODUCT_CATEGORIES } from '@/lib/vet-data';
+import { COMPANY_CONTACT, VACCINE_PRODUCTS } from '@/lib/vet-data';
+import { validateInquiryInput } from '@/lib/catalog-helpers';
 import { useInquiryCategory } from './InquiryContext';
-
-const OFFICE_ADDRESS = '382, H/3 E Nakhalpara Rd, Dhaka 1215, Bangladesh';
+import MotionReveal from './MotionReveal';
 
 export default function ContactSection() {
   const { selectedCategory, setSelectedCategory } = useInquiryCategory();
@@ -22,15 +22,15 @@ export default function ContactSection() {
     referenceId: string;
     category: string;
   } | null>(null);
-  const [copiedAddress, setCopiedAddress] = useState(false);
+  const [copiedOffice, setCopiedOffice] = useState<'company' | 'head' | null>(null);
 
-  const handleCopyAddress = async () => {
+  const handleCopyAddress = async (key: 'company' | 'head', address: string) => {
     try {
-      await navigator.clipboard.writeText(OFFICE_ADDRESS);
-      setCopiedAddress(true);
-      window.setTimeout(() => setCopiedAddress(false), 2500);
+      await navigator.clipboard.writeText(address);
+      setCopiedOffice(key);
+      window.setTimeout(() => setCopiedOffice(null), 2500);
     } catch {
-      setCopiedAddress(false);
+      setCopiedOffice(null);
     }
   };
 
@@ -39,18 +39,9 @@ export default function ContactSection() {
     setErrorMsg(null);
     setConfirmation(null);
 
-    if (fullName.trim().length < 2) {
-      setErrorMsg('Please enter your full name.');
-      return;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setErrorMsg('Please enter a valid business email address.');
-      return;
-    }
-
-    if (details.trim().length < 10) {
-      setErrorMsg('Please provide at least a short summary of your inquiry (10+ characters).');
+    const validationError = validateInquiryInput({ fullName, email, details });
+    if (validationError) {
+      setErrorMsg(validationError);
       return;
     }
 
@@ -97,43 +88,107 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="bg-white py-20">
+    <section id="contact" className="scroll-mt-20 bg-white py-20">
       <div className="max-w-7xl mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        {/* Left Info + Office Card */}
-        <div className="lg:col-span-5 flex flex-col gap-8">
+        {/* Left Info + Office Cards */}
+        <MotionReveal className="lg:col-span-5 flex flex-col gap-7">
           <div className="flex flex-col gap-3">
             <p className="text-[13px] font-semibold tracking-wide text-[#1266B3]">Contact Us</p>
             <h2 className="font-[var(--font-display)] text-[28px] md:text-[36px] leading-[1.22] tracking-tight font-bold text-[#172B45] text-balance">
-              Get in Touch With Our Dhaka Office
+              Get in Touch With Our Dhaka Offices
             </h2>
             <p className="text-[16px] leading-[1.6] text-[#475569]">
-              Reach our corporate and distribution team for product specifications, wholesale inquiries, and partnership discussions.
+              Reach SP Vet Care Limited at our Company Office or Head Office for vaccine specifications, cold-chain orders, and veterinary support.
             </p>
           </div>
 
-          <div className="flex flex-col gap-5">
-            <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-lg bg-[#EAF5FF] text-[#1266B3] flex items-center justify-center shrink-0">
-                <MapPin className="w-5 h-5" aria-hidden="true" />
+          {/* Office Location Cards */}
+          <div className="flex flex-col gap-4">
+            {/* Company Office */}
+            <div className="rounded-xl border border-[#E2EAF2] bg-[#EAF5FF] p-5 flex flex-col gap-2.5">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2 text-[#073B75]">
+                  <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <h3 className="font-[var(--font-display)] text-[16px] font-semibold text-[#172B45]">
+                    {COMPANY_CONTACT.companyOffice.label}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleCopyAddress('company', COMPANY_CONTACT.companyOffice.address)
+                  }
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#CBD5E1] text-[12px] font-semibold text-[#172B45] hover:bg-[#F4F8FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1266B3] transition-colors shrink-0 whitespace-nowrap"
+                >
+                  {copiedOffice === 'company' ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-[#0F766E]" aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
               </div>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-[13px] font-semibold text-[#172B45]">Corporate Address</span>
-                <span className="text-[15px] leading-[1.5] text-[#475569]">{OFFICE_ADDRESS}</span>
-              </div>
+              <p className="text-[15px] leading-[1.55] text-[#172B45]">
+                {COMPANY_CONTACT.companyOffice.address}
+              </p>
             </div>
 
+            {/* Head Office */}
+            <div className="rounded-xl border border-[#E2EAF2] bg-[#F4F8FC] p-5 flex flex-col gap-2.5">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2 text-[#073B75]">
+                  <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <h3 className="font-[var(--font-display)] text-[16px] font-semibold text-[#172B45]">
+                    {COMPANY_CONTACT.headOffice.label}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleCopyAddress('head', COMPANY_CONTACT.headOffice.address)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#CBD5E1] text-[12px] font-semibold text-[#172B45] hover:bg-[#F4F8FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1266B3] transition-colors shrink-0 whitespace-nowrap"
+                >
+                  {copiedOffice === 'head' ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-[#0F766E]" aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+              <p className="text-[15px] leading-[1.55] text-[#172B45]">
+                {COMPANY_CONTACT.headOffice.address}
+              </p>
+            </div>
+          </div>
+
+          {/* Direct Phone & Email */}
+          <div className="flex flex-col gap-4 pt-1">
             <div className="flex items-start gap-4">
               <div className="w-10 h-10 rounded-lg bg-[#EAF5FF] text-[#1266B3] flex items-center justify-center shrink-0">
                 <Phone className="w-5 h-5" aria-hidden="true" />
               </div>
               <div className="flex flex-col gap-0.5">
                 <span className="text-[13px] font-semibold text-[#172B45]">Telephone</span>
-                <a
-                  href="tel:+88023429830440"
-                  className="text-[15px] leading-[1.5] text-[#475569] hover:text-[#1266B3] tabular-nums transition-colors"
-                >
-                  +880 2-3429830440
-                </a>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] leading-[1.5] text-[#475569] tabular-nums">
+                  {COMPANY_CONTACT.phones.map((num, idx) => (
+                    <React.Fragment key={num}>
+                      <a href={`tel:${num}`} className="hover:text-[#1266B3] transition-colors">
+                        {num}
+                      </a>
+                      {idx < COMPANY_CONTACT.phones.length - 1 && <span aria-hidden="true">·</span>}
+                    </React.Fragment>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -143,51 +198,24 @@ export default function ContactSection() {
               </div>
               <div className="flex flex-col gap-0.5">
                 <span className="text-[13px] font-semibold text-[#172B45]">Email</span>
-                <a
-                  href="mailto:info@spvet-bd.com"
-                  className="text-[15px] leading-[1.5] text-[#475569] hover:text-[#1266B3] transition-colors"
-                >
-                  info@spvet-bd.com
-                </a>
+                <div className="flex flex-col gap-0.5 text-[15px] leading-[1.5] text-[#475569]">
+                  {COMPANY_CONTACT.emails.map((addr) => (
+                    <a
+                      key={addr}
+                      href={`mailto:${addr}`}
+                      className="hover:text-[#1266B3] transition-colors"
+                    >
+                      {addr}
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
-
-          {/* Dhaka Head Office Card */}
-          <div className="rounded-xl border border-[#E2EAF2] bg-[#EAF5FF] p-6 flex flex-col gap-3">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-[#073B75]">
-                <MapPin className="w-5 h-5 shrink-0" aria-hidden="true" />
-                <span className="font-[var(--font-display)] text-[17px] font-semibold text-[#172B45]">
-                  Nakhalpara, Tejgaon, Dhaka 1215
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={handleCopyAddress}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#CBD5E1] text-[12px] font-semibold text-[#172B45] hover:bg-[#F4F8FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1266B3] transition-colors shrink-0 whitespace-nowrap"
-              >
-                {copiedAddress ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-[#0F766E]" aria-hidden="true" />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Copy Address</span>
-                  </>
-                )}
-              </button>
-            </div>
-            <p className="text-[14px] leading-[1.6] text-[#334155]">
-              Head Office &amp; Central Veterinary Distribution Desk · Business Hours: Saturday – Thursday, 9:00 AM – 6:00 PM BST.
-            </p>
-          </div>
-        </div>
+        </MotionReveal>
 
         {/* Right Inquiry Form */}
-        <div className="lg:col-span-7">
+        <MotionReveal delay={0.08} className="lg:col-span-7">
           <form
             id="inquiry-form"
             onSubmit={handleSubmit}
@@ -199,7 +227,7 @@ export default function ContactSection() {
                 Send a Business Inquiry
               </h3>
               <p className="text-[14px] text-[#475569]">
-                Our Dhaka commercial and technical team responds within one business day.
+                Our Dhaka commercial and veterinary support team responds within one business day.
               </p>
             </div>
 
@@ -224,7 +252,7 @@ export default function ContactSection() {
                   type="text"
                   value={organization}
                   onChange={(e) => setOrganization(e.target.value)}
-                  placeholder="Company or farm name"
+                  placeholder="Company, hatchery, or farm name"
                   className="w-full px-4 py-3 rounded-lg bg-white text-[#172B45] border border-[#CBD5E1] placeholder:text-[#64748B] text-[15px] focus:border-[#1266B3] focus:ring-2 focus:ring-[#1266B3]/20 focus:outline-none transition-colors"
                 />
               </label>
@@ -264,16 +292,18 @@ export default function ContactSection() {
             </div>
 
             <label className="flex flex-col gap-1.5 w-full">
-              <span className="text-[13px] font-semibold text-[#172B45]">Product Category</span>
+              <span className="text-[13px] font-semibold text-[#172B45]">Vaccine / Topic of Interest</span>
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
                 className="w-full px-4 py-3 rounded-lg bg-white text-[#172B45] border border-[#CBD5E1] text-[15px] focus:border-[#1266B3] focus:ring-2 focus:ring-[#1266B3]/20 focus:outline-none transition-colors"
               >
-                <option value="General Inquiry">General Business / Partnership Inquiry</option>
-                {PRODUCT_CATEGORIES.map((cat) => (
-                  <option key={cat.id} value={cat.title}>
-                    {cat.title}
+                <option value="General Inquiry">General Business / Distribution Inquiry</option>
+                <option value="Cold Chain & Storage Support">Cold Chain &amp; Storage Support</option>
+                <option value="Investor Relations">Investor &amp; Growth Partnership</option>
+                {VACCINE_PRODUCTS.map((vaccine) => (
+                  <option key={vaccine.id} value={vaccine.name}>
+                    {vaccine.name}
                   </option>
                 ))}
               </select>
@@ -287,7 +317,7 @@ export default function ContactSection() {
                 required
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
-                placeholder="Tell us about the product categories, volumes, or technical support you need..."
+                placeholder="Tell us about the vaccines, dose quantities, cold-chain delivery district, or veterinary consultation you need..."
                 className="w-full px-4 py-3 rounded-lg bg-white text-[#172B45] border border-[#CBD5E1] placeholder:text-[#64748B] text-[15px] focus:border-[#1266B3] focus:ring-2 focus:ring-[#1266B3]/20 focus:outline-none transition-colors"
               />
             </label>
@@ -306,7 +336,9 @@ export default function ContactSection() {
                 role="status"
                 className="px-4 py-3 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] text-[14px] font-medium"
               >
-                Thank you. Inquiry <span className="font-semibold tabular-nums">{confirmation.referenceId}</span> ({confirmation.category}) has been recorded for our Dhaka team.
+                Thank you. Inquiry{' '}
+                <span className="font-semibold tabular-nums">{confirmation.referenceId}</span> (
+                {confirmation.category}) has been recorded for our Dhaka team.
               </div>
             )}
 
@@ -321,7 +353,7 @@ export default function ContactSection() {
               </button>
             </div>
           </form>
-        </div>
+        </MotionReveal>
       </div>
     </section>
   );

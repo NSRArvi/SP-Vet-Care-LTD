@@ -16,6 +16,22 @@ export const IMAGES = {
   healthcare: catHealthcareImg,
 };
 
+export const COMPANY_CONTACT = {
+  companyName: 'SP Vet Care Limited',
+  companyOffice: {
+    label: 'Company Office',
+    shortArea: 'East Nakhalpara, Tejgaon, Dhaka',
+    address: '382/H/3, East Nakhalpara, Tejgaon, Dhaka',
+  },
+  headOffice: {
+    label: 'Head Office',
+    shortArea: 'Baridhara Corner Point, Joarsahara',
+    address: '80/Ka, Baridhara Corner Point, Joarsahara, Dhaka',
+  },
+  phones: ['029830440', '01719782623'],
+  emails: ['spvetcarelimited17@gmail.com', 'info@spvetbd.com'],
+};
+
 export interface HeroSlide {
   id: number;
   tabLabel: string;
@@ -29,39 +45,39 @@ export interface HeroSlide {
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 0,
-    tabLabel: 'Poultry & Hens',
-    kicker: 'Animal Health & Nutrition Solutions',
-    title: 'Poultry & Layer Hen Solutions',
-    desc: 'Targeted broiler and layer hen health programs supporting flock immunity, biosecurity, and feed conversion across Bangladesh.',
+    tabLabel: 'Poultry Vaccines',
+    kicker: 'Serving Bangladesh Since 2000',
+    title: 'Contemporary & Affordable Veterinary Vaccines',
+    desc: 'Established in the mid-2000s and operating as SP Vet Care Limited since 2017, delivering trusted live attenuated and inactivated poultry vaccines across Bangladesh.',
     image: heroPoultryImg,
     alt: 'Modern biosecure commercial poultry and layer hen house with automated feeding lines',
   },
   {
     id: 1,
-    tabLabel: 'Dairy & Cows',
-    kicker: 'Ruminant Health & Herd Vitality',
-    title: 'Dairy & Cattle Care',
-    desc: 'Comprehensive cow and livestock health formulations engineered for reproductive vitality, milk yield, and seasonal resilience.',
+    tabLabel: 'Livestock Health',
+    kicker: 'Advancing Agricultural Growth',
+    title: 'Quality Animal Healthcare & Livestock Solutions',
+    desc: 'Supporting veterinarians, breeders, and commercial farms with reliable biologicals, medicines, and nutritional supplements tailored for local conditions.',
     image: heroDairyImg,
     alt: 'Healthy Holstein dairy cows inside a bright modern ventilated livestock barn',
   },
   {
     id: 2,
-    tabLabel: 'Veterinary Care',
-    kicker: 'Quality-Verified Distribution',
-    title: 'Science-Led Distribution',
-    desc: 'Committed to vetted global sourcing, temperature-monitored storage, and responsive field support across Bangladesh.',
+    tabLabel: 'Cold Chain (+2°C to +8°C)',
+    kicker: 'National Vaccine Storage Standards',
+    title: 'Precision Cold Chain Integrity at +5°C Optimal',
+    desc: 'Purpose-built vaccine refrigerators and temperature-controlled transport safeguard vaccine potency from manufacture to the point of administration.',
     image: heroVetImg,
     alt: 'Veterinary animal health specialist inspecting commercial poultry biosecurity logs',
   },
   {
     id: 3,
-    tabLabel: 'Livestock Nutrition',
-    kicker: 'Precision Feed Formulation',
-    title: 'Livestock & Feed Nutrition',
-    desc: 'Balanced vitamin-mineral premixes, amino acids, and metabolic supplements designed for commercial feed mills and farms.',
+    tabLabel: 'Research & Service',
+    kicker: 'Founded by Late Dr. Salimul Haque Siddique',
+    title: 'Dedicated Research, Production & Field Support',
+    desc: 'Backed by research laboratories, specialized production lines, and district-level sales and after-sales service for breeders and veterinarians.',
     image: aboutLivestockImg,
-    alt: 'Veterinary nutritionist examining mineral premix feed samples beside dairy cattle',
+    alt: 'Veterinary specialist reviewing livestock health and feed quality inside a modern barn',
   },
 ];
 
@@ -74,241 +90,348 @@ export interface HighlightItem {
 
 export const COMPANY_HIGHLIGHTS: HighlightItem[] = [
   {
-    id: 'experience',
-    title: 'Industry Experience',
-    description: "Established corporate presence serving Bangladesh's commercial animal-health sector.",
+    id: 'heritage',
+    title: 'Serving Since 2000',
+    description: 'Established as a subsidiary of Speed Care Limited in the mid-2000s and operating as SP Vet Care Limited since 2017.',
     iconName: 'history',
   },
   {
-    id: 'portfolio',
-    title: 'Focused Portfolio',
-    description: 'Targeted veterinary healthcare, feed supplements, and nutrition formulations.',
+    id: 'vaccines',
+    title: '13 Specialized Vaccines',
+    description: 'Live attenuated SPF-egg vaccines and inactivated oil-emulsion formulations protecting commercial poultry flocks.',
     iconName: 'pill',
   },
   {
-    id: 'distribution',
-    title: 'Distribution Network',
-    description: 'Reliable supply channels reaching farms, integrators, and regional partners.',
+    id: 'cold-chain',
+    title: '+2°C to +8°C Cold Chain',
+    description: 'Purpose-built vaccine refrigeration maintained at an optimal +5°C across our district distribution chain.',
     iconName: 'truck',
   },
   {
-    id: 'partnerships',
-    title: 'Trusted Partnerships',
-    description: 'Long-term collaboration with international manufacturers and local professionals.',
+    id: 'service',
+    title: 'After-Sales Veterinary Care',
+    description: 'Dedicated sales and after-sales technical service supporting veterinarians and breeders across Bangladesh.',
     iconName: 'handshake',
   },
 ];
 
-export interface FormulationSpec {
-  name: string;
-  target: string;
-  format: string;
-  purpose: string;
-}
+export const ABOUT_DATA = {
+  eyebrow: 'About Us · Our History',
+  headline: 'Since 2000, Serving Customer Needs to Reach Their Goals',
+  historyParagraphs: [
+    'SP Vet Care Limited was established as a subsidiary of Speed Care Limited in the mid-2000s and has been working in veterinary vaccines ever since. After 2017, it emerged as SP Vet Care Limited, founded by Late Dr. Salimul Haque Siddique.',
+    'Our products became increasingly appreciated as the poultry industry expanded rapidly across Bangladesh. The organization grew to industrial scale with research laboratories, dedicated production lines, and a multi-district chain delivering sales and after-sales services to veterinarians and breeders.',
+  ],
+  vision:
+    'We will be one of the most trusted, admired, and successful vaccine companies in Bangladesh. Our core value is to provide the best vaccines for animals with social responsibility, transparency, accountability, and the highest ethical standards.',
+  mission:
+    'We are committed to enhancing animal health and well-being by providing contemporary and affordable vaccines. SP Vet Care Limited pursues excellence through world-class products, innovative processes, and empowered employees to achieve the highest level of customer satisfaction.',
+  qualityPolicy:
+    'Commitment to produce and service products with quality and safety in accordance with regulations and laws, continuously developing work systems and personnel to create a high level of customer satisfaction.',
+};
 
-export interface ProductCategory {
+export interface BoardMember {
   id: string;
-  title: string;
-  group: 'nutrition' | 'healthcare' | 'species';
-  description: string;
-  image?: StaticImageData;
-  imageAlt?: string;
-  iconName?: 'flask' | 'shield';
-  technicalSummary: string;
-  packSizes: string;
-  formulations: FormulationSpec[];
+  name: string;
+  role: string;
+  initials: string;
+  focus: string;
 }
 
-export const PRODUCT_CATEGORIES: ProductCategory[] = [
+export const BOARD_OF_DIRECTORS: BoardMember[] = [
   {
-    id: 'animal-nutrition',
-    title: 'Animal Nutrition',
-    group: 'nutrition',
-    description:
-      'Precision vitamin-mineral premixes, amino acids, and metabolic support formulations for optimal growth.',
-    image: catNutritionImg,
-    imageAlt: 'Veterinary vitamin-mineral feed premix powder and balanced pellets in lab glassware',
-    technicalSummary:
-      'Formulated to bridge micronutrient gaps in commercial broiler, layer, and ruminant rations under South Asian climatic conditions.',
-    packSizes: '1 kg / 5 kg / 25 kg multi-wall moisture-barrier bags',
-    formulations: [
-      {
-        name: 'SP-Premix Layer Plus',
-        target: 'Commercial Layer Hens',
-        format: 'Micro-granulated premix',
-        purpose: 'Supports eggshell strength, sustained peak lay, and vitamin stability.',
-      },
-      {
-        name: 'SP-Broiler Grower Blend',
-        target: 'Broiler Flocks',
-        format: 'Water-dispersible & feed-grade',
-        purpose: 'Enhances early skeletal development and feed conversion ratio.',
-      },
-      {
-        name: 'Chelated Trace Mineral Complex',
-        target: 'Dairy Cattle & Breeders',
-        format: 'Organic chelated powder',
-        purpose: 'Improves mineral bioavailability, hoof integrity, and fertility metrics.',
-      },
-    ],
+    id: 'parvin-sultana',
+    name: 'Parvin Sultana',
+    role: 'Chief Executive Officer (CEO)',
+    initials: 'PS',
+    focus: 'Leading corporate strategy, vaccine production expansion, and national animal-health partnerships.',
   },
   {
-    id: 'veterinary-healthcare',
-    title: 'Veterinary Healthcare',
-    group: 'healthcare',
-    description:
-      'Evidence-based therapeutic formulations and preventive care products sourced for clinical reliability.',
-    image: catHealthcareImg,
-    imageAlt: 'Sterile veterinary pharmaceutical glass vials and preventive care bottles',
-    technicalSummary:
-      'Manufactured under GMP-certified protocols with batch-level certificates of analysis and cold-chain warehousing in Dhaka.',
-    packSizes: '100 ml / 500 ml / 1 L HDPE bottles & sterile amber vials',
-    formulations: [
-      {
-        name: 'Hepato-Renal Support Solution',
-        target: 'Poultry & Livestock',
-        format: 'Oral liquid concentrate',
-        purpose: 'Aids hepatic recovery and metabolic clearance during stress or post-therapy.',
-      },
-      {
-        name: 'Electrolyte & Heat-Stress Guard',
-        target: 'Commercial Flocks & Herds',
-        format: 'Soluble powder',
-        purpose: 'Restores osmotic balance during peak summer humidity and transport.',
-      },
-      {
-        name: 'Respiratory Comfort Essential',
-        target: 'Broilers & Layers',
-        format: 'Oral / nebulization liquid',
-        purpose: 'Supports upper respiratory tract clearance in high-density housing.',
-      },
-    ],
+    id: 'mustafijur-rahman',
+    name: 'Mustafijur Rahman',
+    role: 'Director',
+    initials: 'MR',
+    focus: 'Overseeing operational governance, regulatory compliance, and institutional quality policy.',
   },
   {
-    id: 'poultry-solutions',
-    title: 'Poultry Solutions',
-    group: 'species',
-    description:
-      'Targeted broiler and layer health programs supporting flock immunity, gut health, and feed conversion.',
-    image: heroPoultryImg,
-    imageAlt: 'Modern biosecure commercial poultry house with healthy white layer hens',
-    technicalSummary:
-      'Integrated flock lifecycle protocols covering chick placement, gut maturation, vaccination support, and laying persistence.',
-    packSizes: '500 g sachets / 1 L / 5 L commercial farm canisters',
-    formulations: [
-      {
-        name: 'Chick-Start Immunity Booster',
-        target: 'Day-Old Chicks (0–14 days)',
-        format: 'Water-soluble tonic',
-        purpose: 'Accelerates yolk-sac absorption and early gut villi maturation.',
-      },
-      {
-        name: 'Gut-Balance Phytogenic Blend',
-        target: 'Broilers & Breeders',
-        format: 'Coated feed additive',
-        purpose: 'Stabilizes intestinal microflora and reduces wet-litter incidence.',
-      },
-      {
-        name: 'Calcium-D3 Shell Fortifier',
-        target: 'Mid-to-Late Cycle Layers',
-        format: 'Oral liquid',
-        purpose: 'Reduces cracked and soft-shelled eggs in high-output layer flocks.',
-      },
+    id: 'kamrul-hasan',
+    name: 'Kamrul Hasan',
+    role: 'Director',
+    initials: 'KH',
+    focus: 'Guiding commercial distribution, supply-chain reliability, and breeder network development.',
+  },
+];
+
+export const CEO_MESSAGE = {
+  eyebrow: 'Message of Chief Executive Officer (CEO)',
+  author: 'Parvin Sultana',
+  role: 'Chief Executive Officer (CEO), SP Vet Care Limited',
+  paragraphs: [
+    'Bangladesh is an agricultural country, and livestock plays a vital role in developing our agricultural sector. Animal healthcare vaccines of top quality at an affordable price are the prime need of the hour to strengthen the livestock sector.',
+    'Analyzing the scale and ever-increasing market demand for veterinary medicines, feed additives (vitamins, minerals, amino acids, and related supplements), biologicals, and implants for livestock and companion animals, it is clearly evident that animal health products hold a bright prospect in Bangladesh.',
+    'The promoters of SP Vet Care Limited envisioned exploring these opportunities and investing in this sector to meet the rising local demand for veterinary drugs and nutritional supplements. With this aim in sight, SP Vet Care Limited went into operation as a dedicated enterprise for the production and supply of animal healthcare vaccines.',
+    'Today, the company has moved well beyond its initial start-up phase and is now positioned to welcome broader public investment to finance its next stage of growth.',
+  ],
+};
+
+export type VaccineCategory = 'live' | 'inactivated';
+
+export interface VaccineProduct {
+  id: string;
+  slug: string;
+  name: string;
+  category: VaccineCategory;
+  categoryLabel: string;
+  dosePack: string;
+  targetSpecies: string;
+  indications: string;
+  composition: string[];
+  properties: string;
+  administration: string;
+  dosage: string;
+  storage: string;
+  note?: string;
+  featuredImage?: StaticImageData;
+  featuredImageAlt?: string;
+}
+
+export const VACCINE_PRODUCTS: VaccineProduct[] = [
+  {
+    id: 'bio-vac-lsh-120',
+    slug: 'bio-vac-lsh-120-ndib-1000-dose-1',
+    name: 'BIO-VAC LSH-120 (ND+IB) — 1000 Dose',
+    category: 'live',
+    categoryLabel: 'Live Attenuated Vaccine',
+    dosePack: '1000 Dose',
+    targetSpecies: 'Poultry',
+    indications: 'Prophylaxis of Newcastle disease and Infectious Bronchitis.',
+    composition: [
+      'La Sota strain of NDV: not less than 10⁶.⁵ EID₅₀ per dose',
+      'H120 strain of IBV: not less than 10³.⁵ EID₅₀ per dose',
     ],
+    properties:
+      'Prepared using the attenuated La Sota strain of Newcastle disease virus and the attenuated Massachusetts H120 strain of Infectious Bronchitis virus, cultured on embryonated SPF eggs, freeze-dried and vacuum-sealed. Peak immunity is reached 10–15 days after administration with early protection via viral interference.',
+    administration: 'Oculonasal drop (dissolve in appropriate diluent, one drop in eye and nostril) or drinking water route.',
+    dosage: 'Administer 1 reconstituted dose per bird according to flock vaccination schedule.',
+    storage: 'Store in a purpose-built vaccine refrigerator at +2°C to +8°C (avoid freezing).',
+    featuredImage: catHealthcareImg,
+    featuredImageAlt: 'Sterile veterinary vaccine glass vials for poultry immunization',
   },
   {
-    id: 'livestock-solutions',
-    title: 'Livestock Solutions',
-    group: 'species',
-    description:
-      'Dairy and cattle care solutions engineered for reproductive vitality, milk yield, and herd resilience.',
-    image: heroDairyImg,
-    imageAlt: 'Healthy Holstein dairy cows in a bright ventilated livestock barn',
-    technicalSummary:
-      'Tailored for Bangladesh dairy cooperatives, commercial fattening farms, and transition-cow management.',
-    packSizes: '1 kg tubs / 5 kg / 20 kg herd buckets & oral drenches',
-    formulations: [
-      {
-        name: 'Rumen-Buffer & Yeast Culture',
-        target: 'High-Yield Dairy Cows',
-        format: 'Top-dress feed powder',
-        purpose: 'Maintains optimal rumen pH and maximizes fiber digestibility.',
-      },
-      {
-        name: 'Post-Calving Energy & Calcium Gel',
-        target: 'Transition Dairy Cattle',
-        format: 'Oral drench / gel',
-        purpose: 'Rapidly replenishes blood calcium and supports early lactation energy.',
-      },
-      {
-        name: 'Bovine Growth & Muscle Premix',
-        target: 'Beef & Fattening Bulls',
-        format: 'Feed-grade premix',
-        purpose: 'Supports balanced daily weight gain and efficient protein utilization.',
-      },
-    ],
+    id: 'bio-vac-la-sota',
+    slug: 'bio-vac-la-sota-nd-1000-dose',
+    name: 'BIO-VAC LA SOTA (ND) — 1000 Dose',
+    category: 'live',
+    categoryLabel: 'Live Attenuated Vaccine',
+    dosePack: '1000 Dose',
+    targetSpecies: 'Poultry',
+    indications: 'Prophylaxis of Newcastle disease in commercial poultry.',
+    composition: ['Attenuated La Sota strain of Newcastle disease virus: not less than 10⁶.⁵ EID₅₀ per dose'],
+    properties:
+      'Cultured on embryonated SPF eggs, freeze-dried and vacuum-sealed. Within the lentogenic group, La Sota provides stronger antibody response and longer immunity duration than F or B1 strains while maintaining high safety. Immunity establishes 10–15 days post-vaccination.',
+    administration: 'Drinking water administration after dissolving vial contents cleanly and rinsing the vial thoroughly.',
+    dosage: '1 dose per bird mixed in clean, chlorine-free drinking water sufficient for rapid flock uptake.',
+    storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
+    featuredImage: heroPoultryImg,
+    featuredImageAlt: 'Commercial layer hen house protected by Newcastle disease vaccination programs',
   },
   {
-    id: 'feed-supplements',
-    title: 'Feed Supplements',
-    group: 'nutrition',
-    iconName: 'flask',
-    description:
-      'Specialized toxin binders, probiotics, acidifiers, and enzyme blends that safeguard feed quality and nutrient absorption.',
-    technicalSummary:
-      'Tested against common feed-mill raw material challenges including monsoon moisture and mycotoxin contamination.',
-    packSizes: '25 kg craft bags & bulk feed-mill totes',
-    formulations: [
-      {
-        name: 'Broad-Spectrum Mycotoxin Binder',
-        target: 'Poultry & Cattle Feed Mills',
-        format: 'Synergistic clay + yeast cell wall',
-        purpose: 'Adsorbs aflatoxins and polar mycotoxins without binding essential vitamins.',
-      },
-      {
-        name: 'Multi-Enzyme NSP Complex',
-        target: 'Corn-Soy & Wheat Rations',
-        format: 'Heat-stable granulate',
-        purpose: 'Unlocks bound dietary energy and lowers digesta viscosity.',
-      },
-      {
-        name: 'Buffered Organic Acidifier',
-        target: 'Drinking Water & Mash Feed',
-        format: 'Liquid / powder blend',
-        purpose: 'Controls feed pathogen load and lowers gastric pH in young stock.',
-      },
+    id: 'ol-vac-bg',
+    slug: 'ol-vac-bg-5001000',
+    name: 'OL-Vac B+G — (500+1000)',
+    category: 'inactivated',
+    categoryLabel: 'Inactivated Oil Emulsion',
+    dosePack: '500 / 1000 Dose',
+    targetSpecies: 'Poultry (Breeders)',
+    indications: 'Prophylaxis of Newcastle disease, Infectious Bronchitis, and Infectious Bursal disease.',
+    composition: [
+      'Inactivated Newcastle disease virus: not less than 10⁸.⁵ EID₅₀ per dose',
+      'Inactivated Infectious Bronchitis virus (Massachusetts + 2 variant strains): not less than 3×10⁷.⁵ EID₅₀',
+      'Inactivated IBD virus: not less than 10⁵.⁵ EID₅₀ per dose',
     ],
+    properties:
+      'An associated trivalent vaccine manufactured from highly immunogenic antigens of ND, IBD, and IB (Massachusetts plus two variant strains), inactivated and adjuvanted by emulsion in light mineral oil.',
+    administration: 'Intramuscular (IM) or subcutaneous (SC) injection.',
+    dosage: 'Recommended for vaccination of breeders at approximately 18 weeks of age following prior live priming against ND, IBD (at 6 weeks), and IB.',
+    storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
+    note: 'Allow vaccine to reach room temperature before use. Shake vials well before and during use.',
+    featuredImage: catNutritionImg,
+    featuredImageAlt: 'Quality-controlled veterinary laboratory formulations and vaccine batches',
   },
   {
-    id: 'biosecurity-hygiene',
-    title: 'Biosecurity & Hygiene',
-    group: 'healthcare',
-    iconName: 'shield',
-    description:
-      'Farm-grade disinfectants, water sanitizers, and environmental hygiene solutions for disease prevention.',
-    technicalSummary:
-      'Formulated for terminal shed disinfection, footbath sanitation, and continuous drinking-line biofilm control.',
-    packSizes: '1 L / 5 L / 20 L UN-approved chemical jerrycans',
-    formulations: [
-      {
-        name: 'Quad-Aldehyde Terminal Disinfectant',
-        target: 'Poultry Houses & Hatcheries',
-        format: 'Concentrated liquid',
-        purpose: 'Broad-spectrum virucidal, bactericidal, and fungicidal surface sanitation.',
-      },
-      {
-        name: 'Stabilized Hydrogen Peroxide + Silver',
-        target: 'Nipple Drinker Water Lines',
-        format: 'Water-line sanitizer',
-        purpose: 'Eliminates organic biofilm and maintains clean drinking water at farm level.',
-      },
-      {
-        name: 'Litter Dry-Care Mineral Sanitiser',
-        target: 'Broiler & Dairy Bedding',
-        format: 'Absorbent dry powder',
-        purpose: 'Controls ammonia emissions and moisture buildup in high-humidity sheds.',
-      },
+    id: 'iba-vac-intermediate',
+    slug: 'iba-vac-intermediate-1000-dose',
+    name: 'IBA-Vac (Intermediate) — 1000 Dose',
+    category: 'live',
+    categoryLabel: 'Live Attenuated Vaccine',
+    dosePack: '1000 Dose',
+    targetSpecies: 'Poultry',
+    indications: 'Prophylaxis of Infectious Bursal disease (Gumboro).',
+    composition: ['Intermediate attenuated Infectious Bursal disease virus: not less than 10³ EID₅₀ per dose'],
+    properties:
+      'Prepared from an intermediate IBDV strain cultured on embryonated SPF eggs, freeze-dried and vacuum-sealed. Permanently devoid of pathogenic and immunosuppressive activity while inducing reliable active immunity.',
+    administration: 'Drinking water route using 10–20 ml per bird depending on age, season, and ambient temperature after brief water withdrawal.',
+    dosage: '1 dose per bird uniformly distributed in clean drinking water.',
+    storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
+  },
+  {
+    id: 'vaiol-vac-fowl-pox',
+    slug: 'vaiol-vac-diluent-fowl-pox-1000-dose',
+    name: 'Vaiol-Vac + Diluent (Fowl Pox) — 1000 Dose',
+    category: 'live',
+    categoryLabel: 'Live Attenuated Vaccine',
+    dosePack: '1000 Dose + Diluent',
+    targetSpecies: 'Poultry',
+    indications: 'Prophylaxis of Fowl Pox.',
+    composition: ['Attenuated Fowl Pox virus cultured on embryonated SPF eggs: not less than 10⁴ EID₅₀ per dose'],
+    properties:
+      'Freeze-dried, vacuum-sealed Fowl Pox vaccine supplied with diluent. Immunity establishes approximately 10 days after inoculation with partial protection within days. A nodular swelling ("take") at day 6 confirms successful vaccination.',
+    administration: 'Wing-web stab using the supplied applicator needle.',
+    dosage: 'Reconstitute completely in diluent; pierce the wing cutaneous fold (use single needle for birds under 6 weeks).',
+    storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
+  },
+  {
+    id: 'bio-marek-hvt',
+    slug: 'bio-marek-hvt-diluent-mareks-1000-dose',
+    name: 'BIO-MAREK HVT + Diluent (Marek’s) — 1000 Dose',
+    category: 'live',
+    categoryLabel: 'Live Attenuated Vaccine',
+    dosePack: '1000 Dose + Diluent',
+    targetSpecies: 'Poultry (Day-Old Chicks)',
+    indications: 'Prophylaxis of Marek’s disease in newly hatched chicks.',
+    composition: ['Turkey Herpesvirus (HVT) FC-126 strain: not less than 1500 PFU per dose'],
+    properties:
+      'Cultured on SPF chick-embryo fibroblasts, stabilized, freeze-dried, and vacuum-sealed for practical field handling. One single early vaccination yields significant immunity by day 15 and complete protection by days 20–25.',
+    administration: 'Subcutaneous or intramuscular hatchery inoculation in the first days of life.',
+    dosage: '1 reconstituted dose per day-old chick; house chicks in a clean, disinfected environment isolated from older birds for 2–3 weeks.',
+    storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
+  },
+  {
+    id: 'bio-vac-ndv-610',
+    slug: 'bio-vac-ndv-610-1000-dose',
+    name: 'Bio-Vac NDV 6/10 — 1000 Dose',
+    category: 'live',
+    categoryLabel: 'Live Attenuated Vaccine',
+    dosePack: '1000 Dose',
+    targetSpecies: 'Poultry',
+    indications: 'Vaccinal prophylaxis of Newcastle disease in chickens with minimal respiratory reaction.',
+    composition: ['Newcastle disease virus strain NDV 6/10: not less than 10⁶.⁵ EID₅₀ per dose'],
+    properties:
+      'Endowed with notably low residual respiratory and intracerebral pathogenic potential compared to common lentogenic strains—well tolerated even via spray application without significant respiratory stress.',
+    administration: 'Spray method (distilled water), oculonasal drop (1 drop in eye/nostril), or drinking water route.',
+    dosage: '1 dose per bird following standard hatchery or farm respiratory vaccination protocols.',
+    storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
+  },
+  {
+    id: 'ol-vac-nd-ib',
+    slug: 'ol-vac-5001000-nd',
+    name: 'OL-Vac (ND+IB) — (500+1000)',
+    category: 'inactivated',
+    categoryLabel: 'Inactivated Oil Emulsion',
+    dosePack: '500 / 1000 Dose',
+    targetSpecies: 'Poultry (Breeders & Layers)',
+    indications: 'Prophylaxis of Newcastle disease and Infectious Bronchitis.',
+    composition: [
+      'Inactivated Newcastle disease virus: not less than 10⁸.⁵ EID₅₀ per dose',
+      'Inactivated Infectious Bronchitis virus (Massachusetts + 2 variant strains): not less than 3×10⁷.⁵ EID₅₀',
     ],
+    properties:
+      'Associated bivalent inactivated vaccine adjuvanted by emulsion in light mineral oil for sustained antibody titers throughout the laying cycle.',
+    administration: 'Intramuscular (IM) or subcutaneous (SC) injection.',
+    dosage: 'Recommended for breeder hens and layers at approximately 18 weeks of age following live priming against ND and IB.',
+    storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
+    note: 'Allow vaccine to reach room temperature before use. Shake vials well before and during use.',
+  },
+  {
+    id: 'hg-gel-vac-3',
+    slug: 'hg-gel-vac-3-5001000-coryza',
+    name: 'HG-GEL Vac-3 (Coryza) — 500+1000',
+    category: 'inactivated',
+    categoryLabel: 'Inactivated Adsorbed Vaccine',
+    dosePack: '500 / 1000 Dose',
+    targetSpecies: 'Poultry (Breeders & Layers)',
+    indications: 'Prophylaxis of Infectious Coryza.',
+    composition: [
+      'Inactivated Haemophilus paragallinarum serotype A: not less than 3×10⁹ CFU per dose',
+      'Inactivated Haemophilus paragallinarum serotype C: not less than 3×10⁹ CFU per dose',
+    ],
+    properties:
+      'Prepared from highly immunogenic Haemophilus paragallinarum serotypes A and C, inactivated and adsorbed onto aluminium hydroxide gel to strengthen and prolong immunity.',
+    administration: 'Subcutaneous (SC) injection in the back of the neck.',
+    dosage: '0.5 ml per bird: first vaccination at 4–5 weeks of age, followed by a booster dose at 16–18 weeks before start of lay.',
+    storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
+    note: 'Allow vaccine to reach room temperature before use. Shake vials well before and during use.',
+  },
+  {
+    id: 'set-vac',
+    slug: 'set-vac-5001000',
+    name: 'Set Vac — (500+1000)',
+    category: 'inactivated',
+    categoryLabel: 'Inactivated Oil Emulsion',
+    dosePack: '500 / 1000 Dose',
+    targetSpecies: 'Poultry (Layer & Breeder Pullets)',
+    indications: 'Prophylactic vaccination against Salmonella enteritidis and Salmonella typhimurium infections.',
+    composition: [
+      'Inactivated culture of Salmonella enteritidis: not less than 10⁹ CFU per dose',
+      'Inactivated culture of Salmonella typhimurium: not less than 10⁹ CFU per dose',
+    ],
+    properties:
+      'Prepared using inactivated S. enteritidis and S. typhimurium antigens emulsified in light mineral oil to boost and extend immunogenic protection.',
+    administration: 'Subcutaneous (neck) or intramuscular (breast) injection.',
+    dosage: '0.5 ml per pullet at 6–8 weeks of age, with a second vaccination administered between 14 and 16 weeks of age.',
+    storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
+    note: 'Allow vaccine to reach room temperature before use. Shake vials well before and during use.',
+  },
+  {
+    id: 'eds-vac',
+    slug: 'eds-vac',
+    name: 'EDS-VAC',
+    category: 'inactivated',
+    categoryLabel: 'Inactivated Oil Emulsion',
+    dosePack: 'Commercial Multi-Dose',
+    targetSpecies: 'Poultry (Breeders & Layers)',
+    indications: 'Prophylaxis of Egg Drop Syndrome ‘76.',
+    composition: ['Inactivated Adenovirus 127: not less than 80 PD₅₀ per dose'],
+    properties:
+      'Inactivated Adenovirus 127 emulsified with mineral oil, generating high, persistent antibody responses across the first 30 high-risk weeks of laying.',
+    administration: 'Subcutaneous (neck) or intramuscular (breast) injection.',
+    dosage: '0.5 ml per bird administered at least 3 weeks before the beginning of the laying period.',
+    storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
+    note: 'Allow vaccine to reach room temperature before use. Shake vials well before and during use.',
+  },
+  {
+    id: 'gumb-vac',
+    slug: 'gumb-vac',
+    name: 'GUMB-VAC',
+    category: 'inactivated',
+    categoryLabel: 'Inactivated Oil Emulsion',
+    dosePack: 'Commercial Multi-Dose',
+    targetSpecies: 'Poultry (Breeder Hens)',
+    indications: 'Prophylaxis of Infectious Bursal disease (Gumboro) and maternal antibody transfer.',
+    composition: ['Inactivated Infectious Bursal disease virus: not less than 10⁵.⁵ EID₅₀ per dose'],
+    properties:
+      'Contains highly immunogenic inactivated IBD virus strains adjuvanted by emulsion in light mineral oil.',
+    administration: 'Subcutaneous (neck) or intramuscular (breast) injection.',
+    dosage: '0.5 ml per breeder hen at approximately 18 weeks of age.',
+    storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
+    note: 'Allow vaccine to reach room temperature before use. Shake vials well before and during use.',
+  },
+  {
+    id: 'myc-vac',
+    slug: 'myc-vac',
+    name: 'MYC-VAC',
+    category: 'inactivated',
+    categoryLabel: 'Inactivated Oil Emulsion',
+    dosePack: 'Commercial Multi-Dose',
+    targetSpecies: 'Chickens & Turkeys',
+    indications: 'Prophylaxis of Mycoplasma gallisepticum infection in breeders and layers.',
+    composition: ['Inactivated Mycoplasma gallisepticum: not less than 3×10¹⁰ CFU per dose'],
+    properties:
+      'Manufactured from highly immunogenic Mycoplasma gallisepticum strains, inactivated and emulsified in light mineral oil to enhance and prolong protective immunity.',
+    administration: 'Subcutaneous (back of neck) or intramuscular (breast) injection.',
+    dosage: '0.5 ml per bird: first vaccination at 10–12 weeks of age, booster dose 4 weeks before point of lay.',
+    storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
+    note: 'Allow vaccine to reach room temperature before use. Shake vials well before and during use.',
   },
 ];
 
@@ -321,82 +444,91 @@ export interface WhyChooseItem {
 
 export const WHY_CHOOSE_PILLARS: WhyChooseItem[] = [
   {
-    id: 'sourcing',
-    title: 'Quality-Focused Sourcing',
+    id: 'quality-policy',
+    title: 'Regulatory Quality & Safety',
     description:
-      'Every product is selected for consistent formulation, regulatory compliance, and proven field performance.',
+      'Committed to producing and servicing products with strict quality and safety in compliance with applicable regulations and laws.',
     iconName: 'verified',
   },
   {
-    id: 'partnerships',
-    title: 'Global Partnerships',
+    id: 'research-lines',
+    title: 'Research Labs & Production Lines',
     description:
-      'Direct collaboration with established international animal-health manufacturers and technical suppliers.',
-    iconName: 'globe',
-  },
-  {
-    id: 'expertise',
-    title: 'Professional Expertise',
-    description:
-      'Technical guidance grounded in veterinary science, nutrition protocols, and commercial farm realities.',
+      'Industrial-scale operations combining dedicated research laboratories and specialized vaccine production lines.',
     iconName: 'biotech',
   },
   {
-    id: 'support',
-    title: 'Customer-Focused Support',
+    id: 'cold-chain-control',
+    title: 'Unbroken Cold Chain (+2°C to +8°C)',
     description:
-      'Responsive account coordination for distributors, feed mills, veterinarians, and commercial farms.',
+      'Purpose-built vaccine refrigerators maintain an optimal +5°C from manufacture through final administration.',
+    iconName: 'inventory',
+  },
+  {
+    id: 'after-sales',
+    title: 'Veterinary After-Sales Service',
+    description:
+      'Field-oriented sales and after-sales technical guidance supporting veterinarians and poultry breeders nationwide.',
     iconName: 'support',
   },
   {
-    id: 'commitment',
-    title: 'Commitment to Animal Health',
+    id: 'ethical-standards',
+    title: 'Transparency & Social Responsibility',
     description:
-      'Prioritizing preventive care, responsible stewardship, and healthier outcomes across every species.',
+      'Accountable governance adhering to the highest ethical standards and affordable animal healthcare access.',
     iconName: 'health',
   },
   {
-    id: 'distribution',
-    title: 'Reliable Distribution',
+    id: 'district-network',
+    title: 'Multi-District Reach',
     description:
-      'Organized inventory management and timely logistics across Bangladesh’s key agricultural regions.',
-    iconName: 'inventory',
+      'An established supply network spanning key livestock and poultry districts across Bangladesh.',
+    iconName: 'globe',
   },
 ];
 
-export interface RegionalHub {
-  region: string;
-  coverage: string;
-  dispatchWindow: string;
-  focus: string;
-}
-
-export const REGIONAL_HUBS: RegionalHub[] = [
-  {
-    region: 'Dhaka & Gazipur Corridor',
-    coverage: 'Central Hub · Tejgaon & Sreepur',
-    dispatchWindow: 'Same-day / 24h dispatch',
-    focus: 'Commercial layer belts, hatcheries, and major feed mills',
-  },
-  {
-    region: 'Bogura & Rajshahi Belt',
-    coverage: 'Northern Distribution · 14 districts',
-    dispatchWindow: '24–36h scheduled linehaul',
-    focus: 'Intensive broiler clusters and smallholder dairy cooperatives',
-  },
-  {
-    region: 'Chattogram & Cumilla Zone',
-    coverage: 'Port & Eastern Corridor · 11 districts',
-    dispatchWindow: '24–48h climate-monitored fleet',
-    focus: 'Integrated poultry farms and commercial cattle operations',
-  },
-  {
-    region: 'Khulna & Jashore Region',
-    coverage: 'Southwestern Hub · 10 districts',
-    dispatchWindow: '36–48h regional fulfillment',
-    focus: 'Mixed livestock, dairy herds, and regional veterinary dealers',
-  },
-];
+export const COLD_CHAIN_DATA = {
+  eyebrow: 'Supply Chain Management · Cold Chain System',
+  headline: 'Maintaining Vaccine Potency From Manufacture to Administration',
+  intro:
+    'The cold chain describes the system of transporting and storing vaccines within the temperature range of +2°C to +8°C from the place of manufacture to the point of administration. The optimal storage temperature for vaccines is +5°C.',
+  metrics: [
+    {
+      label: 'Required Temperature Band',
+      value: '+2°C to +8°C',
+      detail: 'Maintained continuously from manufacturing plant through farm administration.',
+    },
+    {
+      label: 'Optimal Storage Target',
+      value: '+5°C',
+      detail: 'Calibrated midpoint preserving live attenuated and inactivated antigen potency.',
+    },
+    {
+      label: 'Storage Equipment Standard',
+      value: 'Purpose-Built',
+      detail: 'Dedicated vaccine refrigerators engineered specifically for +2°C to +8°C (never domestic units).',
+    },
+    {
+      label: 'Compliance Protocol',
+      value: 'National Guidelines',
+      detail: 'Strict adherence to National Vaccine Storage Guidelines and safe storage management.',
+    },
+  ],
+  pillars: [
+    {
+      title: 'Why Strict Temperature Control Matters',
+      body: 'Failure to store and handle vaccines properly can result in reduced vaccine potency, inadequate immune responses, and poor protection against disease across commercial flocks.',
+    },
+    {
+      title: 'National Vaccine Storage Guidelines',
+      body: 'To ensure every veterinarian and breeder receives effective, potent vaccines, immunization providers must follow established principles of safe vaccine storage management and adhere to National Vaccine Storage Guidelines.',
+    },
+    {
+      title: 'Purpose-Built Vaccine Refrigeration',
+      body: 'Purpose-built vaccine refrigerators are strictly preferred because they are designed and constructed specifically for vaccine storage between +2°C and +8°C. Domestic refrigerators are not suitable for vaccine storage.',
+    },
+  ],
+};
 
 export interface KnowledgeArticle {
   id: string;
@@ -413,66 +545,66 @@ export interface KnowledgeArticle {
 
 export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
   {
-    id: 'farm-biosecurity-poultry',
-    category: 'Animal Health Insights',
+    id: 'cold-chain-guidelines',
+    category: 'Supply Chain & Storage',
     type: 'Technical Brief',
-    readTime: '4 min read',
-    title: 'Strengthening Farm Biosecurity in Commercial Poultry Operations',
-    summary:
-      'Key sanitation checkpoints, water quality management, and preventive health routines for high-density poultry houses.',
-    image: heroVetImg,
-    imageAlt: 'Veterinary specialist reviewing commercial poultry biosecurity checklists',
-    keyTakeaways: [
-      'Enforce strict perimeter footbaths and dedicated shed-level boots with daily disinfectant rotation.',
-      'Sanitize nipple drinker lines between batches using stabilized peroxide to eliminate microbial biofilm.',
-      'Standardize downtime cleaning: dry sweep, detergent wash, rinse, and terminal broad-spectrum disinfection.',
-    ],
-    bodyParagraphs: [
-      'In high-density commercial poultry zones such as Gazipur and Bogura, pathogen pressure rises rapidly between consecutive flock cycles. Preventive biosecurity remains the highest-return operational discipline for lowering mortality and stabilizing feed conversion ratios.',
-      'Effective biosecurity requires separating structural barriers (fencing, vehicle wheel dips, visitor logs) from operational hygiene (water-line sanitation, litter moisture control, and vector management). Water lines in particular often harbor hidden biofilm that neutralizes vaccines and water-soluble supplements if left untreated.',
-      'SP Vet Care Limited works with commercial farm managers to standardize batch-turnaround checklists and verify disinfectant dilution protocols suited for local water hardness.',
-    ],
-  },
-  {
-    id: 'trace-minerals-dairy',
-    category: 'Educational Article',
-    type: 'Nutrition Guide',
-    readTime: '5 min read',
-    title: 'Balancing Trace Minerals & Enzymes for Dairy Herd Productivity',
-    summary:
-      'How targeted feed supplementation supports metabolic health, feed efficiency, and seasonal stress resilience.',
-    image: aboutLivestockImg,
-    imageAlt: 'Veterinary nutritionist inspecting dairy cattle feed premix quality',
-    keyTakeaways: [
-      'Organic chelated zinc, copper, and manganese improve uterine involution and hoof durability.',
-      'Pair live yeast cultures with rumen buffers during summer heat stress to prevent sub-acute acidosis.',
-      'Consistent premix mixing uniformity ensures every cow receives balanced daily micronutrient intake.',
-    ],
-    bodyParagraphs: [
-      'High-yielding crossbred dairy cattle face acute metabolic demands during the transition window from three weeks pre-calving through early lactation. Variations in roughage quality across Bangladesh seasons can create silent mineral deficiencies that surface weeks later as silent heat or elevated somatic cell counts.',
-      'Supplementing rations with bioavailable trace minerals alongside heat-stable exogenous enzymes helps unlock dry-matter digestibility even when forage fiber increases. The result is steadier milk solids and improved body condition scores through peak lactation.',
-      'Our nutrition specialists assist dairy cooperatives and feed formulators in calibrating premix inclusion rates based on local silage, straw, and concentrate availability.',
-    ],
-  },
-  {
-    id: 'supply-chain-integrity',
-    category: 'Industry Updates',
-    type: 'Distribution',
     readTime: '3 min read',
-    title: 'Maintaining Quality & Storage Integrity Across Veterinary Supply Chains',
+    title: 'Safe Vaccine Storage Management: Holding +2°C to +8°C Without Compromise',
     summary:
-      'Best practices in warehouse handling, batch traceability, and timely regional delivery across Bangladesh.',
+      'Why purpose-built vaccine refrigerators and +5°C optimal handling protect immunization outcomes at commercial farms.',
     image: catHealthcareImg,
-    imageAlt: 'Sterile veterinary pharmaceutical bottles and vials in controlled storage',
+    imageAlt: 'Sterile veterinary vaccine vials stored under controlled clinical temperature',
     keyTakeaways: [
-      'Monitor ambient warehouse temperature and relative humidity continuously to protect vitamin potency.',
-      'Maintain strict FEFO (First-Expired, First-Out) lot tracking from Dhaka port clearance to regional dealers.',
-      'Use sealed moisture-barrier secondary packaging during monsoon transit to prevent premix caking.',
+      'Maintain continuous storage and transport strictly within +2°C to +8°C, targeting +5°C optimal.',
+      'Use purpose-built vaccine refrigerators rather than domestic units to avoid freezing or thermal drift.',
+      'Allow inactivated oil-emulsion vaccines (such as OL-Vac, Set Vac, EDS-VAC) to reach room temperature and shake well before injection.',
     ],
     bodyParagraphs: [
-      'Even the most scientifically validated formulation loses efficacy if exposed to excessive heat, humidity, or erratic handling between port arrival and farm gate. Veterinary biologicals, enzymes, and fat-soluble vitamins require disciplined warehousing from day one.',
-      'At our Dhaka distribution center, incoming shipments undergo lot verification, shelf-life logging, and segregated storage based on temperature sensitivity. Dispatch manifests tie every carton to its manufacturer batch number for full downstream traceability.',
-      'By coordinating scheduled regional linehauls to major agricultural hubs, SP Vet Care Limited helps feed mills and veterinary practitioners maintain lean, fresh inventory year-round.',
+      'The cold chain encompasses every stage of transporting and storing veterinary vaccines between +2°C and +8°C from manufacture to the point of administration. Even brief freezing damages inactivated adjuvanted emulsions, while heat excursions rapidly erode live attenuated SPF-egg viral titers.',
+      'Purpose-built vaccine refrigerators are engineered specifically to maintain stable airflow and temperature uniformity between +2°C and +8°C. Domestic refrigerators exhibit wide temperature swings and freezer-plate cold spots, making them unsuitable for vaccine storage.',
+      'Following National Vaccine Storage Guidelines ensures full vaccine potency, reliable seroconversion, and dependable herd and flock protection.',
+    ],
+  },
+  {
+    id: 'live-and-inactivated-programs',
+    category: 'Poultry Immunization',
+    type: 'Vaccination Guide',
+    readTime: '4 min read',
+    title: 'Coordinating Live Priming & Inactivated Boosters in Breeder & Layer Flocks',
+    summary:
+      'Integrating BIO-VAC live attenuated primers with OL-Vac, HG-GEL Vac-3, and Set Vac boosters for lasting flock immunity.',
+    image: heroVetImg,
+    imageAlt: 'Veterinary specialist reviewing commercial poultry immunization schedules',
+    keyTakeaways: [
+      'Early priming with live vaccines (BIO-VAC LSH-120, BIO-VAC LA SOTA, IBA-Vac) builds rapid mucosal immunity.',
+      'Pre-lay inactivated oil-emulsion boosters (OL-Vac B+G, EDS-VAC, GUMB-VAC, MYC-VAC) deliver sustained high antibody titers.',
+      'Verify Fowl Pox wing-web vaccination success by inspecting for nodular take at day 6 post-inoculation.',
+    ],
+    bodyParagraphs: [
+      'Commercial layer and breeder schedules achieve maximum disease resilience when live attenuated vaccines establish mucosal defense early in rearing, followed by inactivated mineral-oil or aluminium-hydroxide vaccines prior to point of lay.',
+      'For example, priming chicks with live Newcastle disease (BIO-VAC LA SOTA or NDV 6/10), Infectious Bronchitis (BIO-VAC LSH-120), and IBD (IBA-Vac) prepares the immune system for an elevated booster response with OL-Vac B+G at approximately 18 weeks of age.',
+      'SP Vet Care Limited provides technical after-sales support to veterinarians and farm supervisors to align vaccination timing with local disease pressure.',
+    ],
+  },
+  {
+    id: 'farm-biosecurity-hatchery',
+    category: 'Animal Health Insights',
+    type: 'Biosecurity Protocol',
+    readTime: '4 min read',
+    title: 'Early Chick Protection: Hatchery Hygiene & First-Week Biosecurity',
+    summary:
+      'Maximizing BIO-MAREK HVT and early drinking-water vaccine efficacy through clean brooding environments.',
+    image: aboutLivestockImg,
+    imageAlt: 'Veterinary specialist evaluating farm hygiene and animal health standards',
+    keyTakeaways: [
+      'Isolate BIO-MAREK HVT vaccinated day-old chicks in disinfected sheds away from older birds during the first 2–3 weeks.',
+      'Use clean, chlorine-free water at 10–20 ml per bird when administering drinking-water vaccines like IBA-Vac.',
+      'Combine scheduled immunization with rigorous footbath sanitation and visitor control.',
+    ],
+    bodyParagraphs: [
+      'Vaccination outcomes depend directly on early brooding hygiene. For Marek’s disease protection with BIO-MAREK HVT, immunity reaches significant levels at 15 days and completes by days 20–25—making strict separation from older flocks during the first 2–3 weeks essential.',
+      'Similarly, drinking-water administration of live attenuated vaccines requires brief controlled water withdrawal and uniform mixing so every bird receives an accurate immunizing dose without residual sanitizer interference.',
+      'Our district technical network partners with breeders across Bangladesh to strengthen both immunization delivery and everyday farm biosecurity.',
     ],
   },
 ];

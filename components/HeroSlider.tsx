@@ -62,7 +62,7 @@ export default function HeroSlider() {
                   referrerPolicy="no-referrer"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#073B75]/95 via-[#073B75]/45 to-[#073B75]/15" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#073B75]/95 via-[#073B75]/65 to-[#073B75]/20" />
               </div>
             );
           })}
@@ -78,7 +78,7 @@ export default function HeroSlider() {
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                 className="flex flex-col gap-3 max-w-2xl"
               >
-                <p className="text-[13px] font-semibold tracking-wide text-[#93D5FF]">
+                <p className="text-[13px] font-semibold tracking-wide text-white/95 drop-shadow-sm">
                   {activeSlide.kicker}
                 </p>
                 <h1 className="font-[var(--font-display)] text-[clamp(2rem,4vw,3.25rem)] leading-[1.12] tracking-tight font-bold text-white text-balance">

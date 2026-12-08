@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { validateInquiryInput } from '@/lib/catalog-helpers';
 
 interface InquiryPayload {
   fullName?: string;
@@ -8,8 +9,6 @@ interface InquiryPayload {
   category?: string;
   details?: string;
 }
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(request: NextRequest) {
   try {
@@ -22,25 +21,9 @@ export async function POST(request: NextRequest) {
     const category = typeof body.category === 'string' ? body.category.trim() : 'General Inquiry';
     const details = typeof body.details === 'string' ? body.details.trim() : '';
 
-    if (fullName.length < 2) {
-      return NextResponse.json(
-        { error: 'Please provide your full name (at least 2 characters).' },
-        { status: 400 }
-      );
-    }
-
-    if (!EMAIL_REGEX.test(email)) {
-      return NextResponse.json(
-        { error: 'Please enter a valid business email address.' },
-        { status: 400 }
-      );
-    }
-
-    if (details.length < 10) {
-      return NextResponse.json(
-        { error: 'Please share a brief summary of your inquiry (at least 10 characters).' },
-        { status: 400 }
-      );
+    const validationError = validateInquiryInput({ fullName, email, details });
+    if (validationError) {
+      return NextResponse.json({ error: validationError }, { status: 400 });
     }
 
     const timestampPart = Date.now().toString().slice(-6);

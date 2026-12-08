@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { ArrowRight, CheckCircle2, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { KNOWLEDGE_ARTICLES, type KnowledgeArticle } from '@/lib/vet-data';
+import MotionReveal from './MotionReveal';
 
 export default function KnowledgeCenter() {
   const [activeArticle, setActiveArticle] = useState<KnowledgeArticle | null>(null);
@@ -24,9 +25,9 @@ export default function KnowledgeCenter() {
   };
 
   return (
-    <section id="knowledge" className="bg-[#EAF5FF] py-20 border-t border-[#E2EAF2]">
+    <section id="knowledge" className="scroll-mt-20 bg-[#EAF5FF] py-20 border-t border-[#E2EAF2]">
       <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col gap-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <MotionReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="flex flex-col gap-3 max-w-2xl">
             <p className="text-[13px] font-semibold tracking-wide text-[#073B75]">
               Knowledge Center
@@ -36,14 +37,14 @@ export default function KnowledgeCenter() {
             </h2>
           </div>
           <p className="text-[15px] leading-[1.6] text-[#334155] max-w-md">
-            Field-tested technical briefs and nutritional guides prepared for veterinarians, feed formulators, and commercial farms.
+            Field-tested technical briefs and cold-chain guidance prepared for veterinarians, breeders, and commercial farms.
           </p>
-        </div>
+        </MotionReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-          {KNOWLEDGE_ARTICLES.map((article) => (
+          {KNOWLEDGE_ARTICLES.map((article, idx) => (
+            <MotionReveal key={article.id} delay={idx * 0.06} className="h-full">
             <article
-              key={article.id}
               className="flex flex-col justify-between bg-white rounded-xl border border-[#E2EAF2] overflow-hidden shadow-sm hover:border-[#1266B3] transition-colors duration-200 h-full"
             >
               <div>
@@ -82,6 +83,7 @@ export default function KnowledgeCenter() {
                 </button>
               </footer>
             </article>
+            </MotionReveal>
           ))}
         </div>
       </div>

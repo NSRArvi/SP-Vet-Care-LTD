@@ -2,36 +2,34 @@
 
 import React, { useMemo, useState } from 'react';
 import Image from 'next/image';
-import { ArrowRight, FlaskConical, ShieldCheck, X } from 'lucide-react';
+import { ArrowRight, FlaskConical, Search, ShieldCheck, Thermometer, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { PRODUCT_CATEGORIES, type ProductCategory } from '@/lib/vet-data';
+import { VACCINE_PRODUCTS, type VaccineProduct } from '@/lib/vet-data';
+import { filterVaccines, type VaccineFilter } from '@/lib/catalog-helpers';
+import MotionReveal from './MotionReveal';
+import { useInquiryCategory } from './InquiryContext';
 
-type FilterGroup = 'all' | 'nutrition' | 'healthcare' | 'species';
-
-interface ProductPortfolioProps {
-  onSelectCategoryForInquiry: (categoryTitle: string) => void;
-}
-
-const FILTER_TABS: { id: FilterGroup; label: string }[] = [
-  { id: 'all', label: 'All Categories' },
-  { id: 'nutrition', label: 'Nutrition & Supplements' },
-  { id: 'healthcare', label: 'Veterinary & Biosecurity' },
-  { id: 'species', label: 'Species Programs' },
+const FILTER_TABS: { id: VaccineFilter; label: string }[] = [
+  { id: 'all', label: 'All Vaccines (13)' },
+  { id: 'live', label: 'Live Attenuated (6)' },
+  { id: 'inactivated', label: 'Inactivated & Oil Emulsion (7)' },
 ];
 
-export default function ProductPortfolio({ onSelectCategoryForInquiry }: ProductPortfolioProps) {
-  const [filter, setFilter] = useState<FilterGroup>('all');
-  const [activeCategory, setActiveCategory] = useState<ProductCategory | null>(null);
+export default function ProductPortfolio() {
+  const { setSelectedCategory } = useInquiryCategory();
+  const [filter, setFilter] = useState<VaccineFilter>('all');
+  const [query, setQuery] = useState('');
+  const [activeProduct, setActiveProduct] = useState<VaccineProduct | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  const visibleCategories = useMemo(() => {
-    if (filter === 'all') return PRODUCT_CATEGORIES;
-    return PRODUCT_CATEGORIES.filter((cat) => cat.group === filter);
-  }, [filter]);
+  const visibleProducts = useMemo(
+    () => filterVaccines(VACCINE_PRODUCTS, filter, query),
+    [filter, query]
+  );
 
-  const handleRequestSheet = (categoryTitle: string) => {
-    setActiveCategory(null);
-    onSelectCategoryForInquiry(categoryTitle);
+  const handleRequestInquiry = (productName: string) => {
+    setActiveProduct(null);
+    setSelectedCategory(productName);
     const contactEl = document.getElementById('contact');
     if (contactEl) {
       contactEl.scrollIntoView({ behavior: 'smooth' });
@@ -39,27 +37,30 @@ export default function ProductPortfolio({ onSelectCategoryForInquiry }: Product
   };
 
   return (
-    <section id="products" className="bg-[#EAF5FF] py-20 border-y border-[#E2EAF2]">
+    <section id="products" className="scroll-mt-20 bg-[#EAF5FF] py-20 border-y border-[#E2EAF2]">
       <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col gap-10">
-        {/* Section Heading & Filter Row */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="flex flex-col gap-3 max-w-2xl">
-            <p className="text-[13px] font-semibold tracking-wide text-[#073B75]">
-              Product Portfolio
+        {/* Section Heading & Controls */}
+        <MotionReveal className="flex flex-col gap-6">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="flex flex-col gap-3 max-w-2xl">
+              <p className="text-[13px] font-semibold tracking-wide text-[#073B75]">
+                Product Portfolio
+              </p>
+              <h2 className="font-[var(--font-display)] text-[28px] md:text-[36px] leading-[1.22] tracking-tight font-bold text-[#172B45] text-balance">
+                Veterinary Poultry Vaccines &amp; Immunization Formulations
+              </h2>
+            </div>
+
+            <p className="text-[15px] leading-[1.6] text-[#334155] max-w-md lg:text-right">
+              SPF-egg live attenuated and mineral-oil inactivated vaccines manufactured for clinical safety, potency, and field reliability.
             </p>
-            <h2 className="font-[var(--font-display)] text-[28px] md:text-[36px] leading-[1.22] tracking-tight font-bold text-[#172B45] text-balance">
-              Comprehensive Animal Health &amp; Nutrition Categories
-            </h2>
           </div>
 
-          <div className="flex flex-col gap-3 lg:items-end">
-            <p className="text-[16px] leading-[1.6] text-[#334155] max-w-md lg:text-right">
-              Structured solutions for commercial integrators, veterinary professionals, and livestock producers.
-            </p>
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div
               className="inline-flex items-center gap-1 p-1 rounded-lg bg-white border border-[#E2EAF2] overflow-x-auto max-w-full"
               role="group"
-              aria-label="Filter product categories"
+              aria-label="Filter vaccine categories"
             >
               {FILTER_TABS.map((tab) => {
                 const isActive = filter === tab.id;
@@ -68,7 +69,8 @@ export default function ProductPortfolio({ onSelectCategoryForInquiry }: Product
                     key={tab.id}
                     type="button"
                     onClick={() => setFilter(tab.id)}
-                    className={`px-3.5 py-1.5 rounded-md text-[13px] font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1266B3] ${
+                    aria-pressed={isActive}
+                    className={`px-3.5 py-2 rounded-md text-[13px] font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1266B3] ${
                       isActive
                         ? 'bg-[#1266B3] text-white'
                         : 'text-[#475569] hover:text-[#172B45] hover:bg-[#F4F8FC]'
@@ -79,89 +81,131 @@ export default function ProductPortfolio({ onSelectCategoryForInquiry }: Product
                 );
               })}
             </div>
+
+            <div className="relative w-full md:w-72">
+              <Search
+                className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                aria-label="Search vaccines by name or disease"
+                placeholder="Search vaccine or disease..."
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white text-[#172B45] border border-[#CBD5E1] placeholder:text-[#64748B] text-[14px] focus:border-[#1266B3] focus:ring-2 focus:ring-[#1266B3]/20 focus:outline-none transition-colors"
+              />
+            </div>
           </div>
-        </div>
+        </MotionReveal>
 
-        {/* Categories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-          {visibleCategories.map((category) => (
-            <article
-              key={category.id}
-              className={`flex flex-col justify-between bg-white rounded-xl border border-[#E2EAF2] overflow-hidden hover:border-[#1266B3] transition-colors duration-200 h-full ${
-                category.image ? '' : 'p-6 gap-6'
-              }`}
+        {/* Vaccines Grid */}
+        {visibleProducts.length === 0 ? (
+          <div className="bg-white rounded-xl border border-[#E2EAF2] p-10 text-center flex flex-col items-center gap-3">
+            <p className="font-[var(--font-display)] text-[18px] font-semibold text-[#172B45]">
+              No matching vaccines found
+            </p>
+            <p className="text-[14px] text-[#475569]">
+              Try clearing your search term or switching back to all vaccines.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setFilter('all');
+                setQuery('');
+              }}
+              className="mt-1 px-4 py-2 rounded-lg bg-[#1266B3] text-white text-[14px] font-semibold hover:bg-[#073B75] transition-colors"
             >
-              {category.image ? (
-                <div>
-                  <div className="relative w-full aspect-[4/3] border-b border-[#E2EAF2] bg-[#F4F8FC]">
-                    <Image
-                      src={category.image}
-                      alt={category.imageAlt || category.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      referrerPolicy="no-referrer"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="p-6 flex flex-col gap-2">
-                    <h3 className="font-[var(--font-display)] text-[18px] leading-[1.4] font-semibold text-[#172B45]">
-                      {category.title}
-                    </h3>
-                    <p className="text-[15px] leading-[1.6] text-[#475569]">
-                      {category.description}
-                    </p>
-                  </div>
-                </div>
-              ) : (
-                <div className="flex flex-col gap-4">
-                  <div className="w-12 h-12 rounded-lg bg-[#EAF5FF] text-[#1266B3] flex items-center justify-center shrink-0">
-                    {category.iconName === 'flask' ? (
-                      <FlaskConical className="w-6 h-6" aria-hidden="true" />
-                    ) : (
-                      <ShieldCheck className="w-6 h-6" aria-hidden="true" />
-                    )}
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <h3 className="font-[var(--font-display)] text-[18px] leading-[1.4] font-semibold text-[#172B45]">
-                      {category.title}
-                    </h3>
-                    <p className="text-[15px] leading-[1.6] text-[#475569]">
-                      {category.description}
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              <footer
-                className={
-                  category.image
-                    ? 'px-6 py-4 border-t border-[#E2EAF2]'
-                    : 'pt-4 border-t border-[#E2EAF2]'
-                }
+              Reset Filter
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            {visibleProducts.map((product, index) => (
+              <motion.article
+                key={product.id}
+                layout={!prefersReducedMotion}
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.05 }}
+                transition={{
+                  duration: 0.3,
+                  delay: Math.min(index * 0.035, 0.2),
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="flex flex-col justify-between bg-white rounded-xl border border-[#E2EAF2] overflow-hidden hover:border-[#1266B3] transition-colors duration-200 h-full"
               >
-                <button
-                  type="button"
-                  onClick={() => setActiveCategory(category)}
-                  className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#1266B3] hover:text-[#073B75] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1266B3] rounded-sm transition-colors duration-150 whitespace-nowrap"
-                >
-                  <span>Explore Products</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </footer>
-            </article>
-          ))}
-        </div>
+                <div>
+                  {product.featuredImage && (
+                    <div className="relative w-full aspect-[16/9] border-b border-[#E2EAF2] bg-[#F4F8FC]">
+                      <Image
+                        src={product.featuredImage}
+                        alt={product.featuredImageAlt || product.name}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        referrerPolicy="no-referrer"
+                        className="object-cover"
+                      />
+                    </div>
+                  )}
+
+                  <div className="p-6 flex flex-col gap-3">
+                    {!product.featuredImage && (
+                      <div className="w-10 h-10 rounded-lg bg-[#EAF5FF] text-[#1266B3] flex items-center justify-center shrink-0">
+                        {product.category === 'live' ? (
+                          <FlaskConical className="w-5 h-5" aria-hidden="true" />
+                        ) : (
+                          <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+                        )}
+                      </div>
+                    )}
+
+                    <div className="flex flex-wrap items-center gap-1.5 text-[12px] font-medium text-[#475569]">
+                      <span className="font-semibold text-[#1266B3]">{product.categoryLabel}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="tabular-nums">{product.dosePack}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{product.targetSpecies}</span>
+                    </div>
+
+                    <h3 className="font-[var(--font-display)] text-[18px] leading-[1.35] font-semibold text-[#172B45]">
+                      {product.name}
+                    </h3>
+
+                    <p className="text-[14px] leading-[1.6] text-[#475569]">
+                      {product.indications}
+                    </p>
+                  </div>
+                </div>
+
+                <footer className="px-6 py-4 border-t border-[#E2EAF2] flex items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setActiveProduct(product)}
+                    className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#1266B3] hover:text-[#073B75] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1266B3] rounded-sm transition-colors duration-150 whitespace-nowrap"
+                  >
+                    <span>View Specifications</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                  <span className="text-[12px] font-medium text-[#64748B] tabular-nums whitespace-nowrap">
+                    +2°C to +8°C
+                  </span>
+                </footer>
+              </motion.article>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* Category Specification Modal */}
+      {/* Product Specification Modal */}
       <AnimatePresence>
-        {activeCategory && (
+        {activeProduct && (
           <div
             className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#073B75]/50 backdrop-blur-[2px]"
             role="dialog"
             aria-modal="true"
-            aria-labelledby="category-modal-title"
-            onClick={() => setActiveCategory(null)}
+            aria-labelledby="product-modal-title"
+            onClick={() => setActiveProduct(null)}
           >
             <motion.div
               initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.98 }}
@@ -173,54 +217,85 @@ export default function ProductPortfolio({ onSelectCategoryForInquiry }: Product
             >
               <div className="px-6 py-5 border-b border-[#E2EAF2] flex items-start justify-between gap-4">
                 <div className="flex flex-col gap-1">
-                  <span className="text-[12px] font-semibold tracking-wide text-[#1266B3]">
-                    Product Portfolio Specification
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2 text-[12px] font-medium text-[#475569]">
+                    <span className="font-semibold text-[#1266B3]">
+                      {activeProduct.categoryLabel}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="tabular-nums">{activeProduct.dosePack}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{activeProduct.targetSpecies}</span>
+                  </div>
                   <h3
-                    id="category-modal-title"
+                    id="product-modal-title"
                     className="font-[var(--font-display)] text-[22px] font-bold text-[#172B45]"
                   >
-                    {activeCategory.title}
+                    {activeProduct.name}
                   </h3>
                 </div>
                 <button
                   type="button"
-                  onClick={() => setActiveCategory(null)}
-                  aria-label="Close specification modal"
+                  onClick={() => setActiveProduct(null)}
+                  aria-label="Close product specification modal"
                   className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#E2EAF2] text-[#475569] hover:text-[#172B45] hover:bg-[#F4F8FC] transition-colors shrink-0"
                 >
                   <X className="w-5 h-5" aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="p-6 overflow-y-auto flex flex-col gap-6">
-                <p className="text-[15px] leading-[1.6] text-[#334155]">
-                  {activeCategory.technicalSummary}
-                </p>
-
-                <div className="flex flex-col gap-1 text-[13px] text-[#475569] bg-[#F4F8FC] border border-[#E2EAF2] rounded-lg px-4 py-3">
-                  <span className="font-semibold text-[#172B45]">Standard Commercial Packaging</span>
-                  <span>{activeCategory.packSizes}</span>
+              <div className="p-6 overflow-y-auto flex flex-col gap-5">
+                <div className="flex flex-col gap-1.5">
+                  <h4 className="text-[13px] font-semibold text-[#073B75]">Indications</h4>
+                  <p className="text-[15px] leading-[1.6] text-[#172B45]">
+                    {activeProduct.indications}
+                  </p>
                 </div>
 
-                <div className="flex flex-col gap-3">
-                  <h4 className="text-[14px] font-semibold text-[#172B45]">
-                    Representative Formulations
+                <div className="flex flex-col gap-2 bg-[#F4F8FC] border border-[#E2EAF2] rounded-lg p-4">
+                  <h4 className="text-[13px] font-semibold text-[#073B75]">
+                    Composition (Per Dose)
                   </h4>
-                  <div className="divide-y divide-[#E2EAF2] border border-[#E2EAF2] rounded-lg">
-                    {activeCategory.formulations.map((item) => (
-                      <div key={item.name} className="p-4 flex flex-col gap-1.5">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-semibold text-[15px] text-[#073B75]">
-                            {item.name}
-                          </span>
-                          <span className="text-[12px] font-medium text-[#475569]">
-                            {item.target} · {item.format}
-                          </span>
-                        </div>
-                        <p className="text-[14px] leading-[1.5] text-[#475569]">{item.purpose}</p>
-                      </div>
+                  <ul className="flex flex-col gap-1.5 text-[14px] text-[#172B45]">
+                    {activeProduct.composition.map((line) => (
+                      <li key={line} className="leading-[1.5]">
+                        • {line}
+                      </li>
                     ))}
+                  </ul>
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <h4 className="text-[13px] font-semibold text-[#073B75]">Properties</h4>
+                  <p className="text-[14px] leading-[1.65] text-[#334155]">
+                    {activeProduct.properties}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="border border-[#E2EAF2] rounded-lg p-4 flex flex-col gap-1">
+                    <h4 className="text-[13px] font-semibold text-[#073B75]">Administration</h4>
+                    <p className="text-[14px] leading-[1.55] text-[#334155]">
+                      {activeProduct.administration}
+                    </p>
+                  </div>
+                  <div className="border border-[#E2EAF2] rounded-lg p-4 flex flex-col gap-1">
+                    <h4 className="text-[13px] font-semibold text-[#073B75]">Dosage</h4>
+                    <p className="text-[14px] leading-[1.55] text-[#334155]">
+                      {activeProduct.dosage}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="bg-[#EAF5FF] border border-[#E2EAF2] rounded-lg p-4 flex items-start gap-3">
+                  <Thermometer className="w-5 h-5 text-[#1266B3] shrink-0 mt-0.5" aria-hidden="true" />
+                  <div className="flex flex-col gap-1">
+                    <span className="text-[13px] font-semibold text-[#073B75]">
+                      Cold Chain Storage &amp; Handling
+                    </span>
+                    <p className="text-[14px] text-[#172B45]">{activeProduct.storage}</p>
+                    {activeProduct.note && (
+                      <p className="text-[13px] text-[#334155]">{activeProduct.note}</p>
+                    )}
                   </div>
                 </div>
               </div>
@@ -228,17 +303,17 @@ export default function ProductPortfolio({ onSelectCategoryForInquiry }: Product
               <div className="px-6 py-4 bg-[#F4F8FC] border-t border-[#E2EAF2] flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
-                  onClick={() => setActiveCategory(null)}
+                  onClick={() => setActiveProduct(null)}
                   className="px-4 py-2.5 rounded-lg border border-[#CBD5E1] bg-white text-[14px] font-semibold text-[#172B45] hover:bg-[#F4F8FC] transition-colors"
                 >
                   Close
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleRequestSheet(activeCategory.title)}
+                  onClick={() => handleRequestInquiry(activeProduct.name)}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1266B3] text-white text-[14px] font-semibold hover:bg-[#073B75] transition-colors"
                 >
-                  <span>Request Technical Data Sheet</span>
+                  <span>Request Product Inquiry</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
