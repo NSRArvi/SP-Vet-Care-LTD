@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Check, Copy, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { COMPANY_CONTACT, VACCINE_PRODUCTS } from '@/lib/vet-data';
 import { validateInquiryInput } from '@/lib/catalog-helpers';
@@ -8,7 +8,8 @@ import { useInquiryCategory } from './InquiryContext';
 import MotionReveal from './MotionReveal';
 
 export default function ContactSection() {
-  const { selectedCategory, setSelectedCategory } = useInquiryCategory();
+  const { selectedCategory, setSelectedCategory, prefillNote, setPrefillNote } =
+    useInquiryCategory();
 
   const [fullName, setFullName] = useState('');
   const [organization, setOrganization] = useState('');
@@ -23,6 +24,13 @@ export default function ContactSection() {
     category: string;
   } | null>(null);
   const [copiedOffice, setCopiedOffice] = useState<'company' | 'head' | null>(null);
+
+  useEffect(() => {
+    if (prefillNote) {
+      setDetails((prev) => (prev.trim() ? prev : prefillNote));
+      setPrefillNote('');
+    }
+  }, [prefillNote, setPrefillNote]);
 
   const handleCopyAddress = async (key: 'company' | 'head', address: string) => {
     try {
@@ -88,10 +96,10 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="scroll-mt-20 bg-white py-20">
+    <section id="contact" className="scroll-mt-24 bg-white py-20">
       <div className="max-w-7xl mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        {/* Left Info + Office Cards */}
-        <MotionReveal className="lg:col-span-5 flex flex-col gap-7">
+        {/* Left Info + Dhaka Visual + Office Cards */}
+        <MotionReveal className="lg:col-span-5 flex flex-col gap-6">
           <div className="flex flex-col gap-3">
             <p className="text-[13px] font-semibold tracking-wide text-[#1266B3]">Contact Us</p>
             <h2 className="font-[var(--font-display)] text-[28px] md:text-[36px] leading-[1.22] tracking-tight font-bold text-[#172B45] text-balance">
@@ -105,7 +113,7 @@ export default function ContactSection() {
           {/* Office Location Cards */}
           <div className="flex flex-col gap-4">
             {/* Company Office */}
-            <div className="rounded-xl border border-[#E2EAF2] bg-[#EAF5FF] p-5 flex flex-col gap-2.5">
+            <div className="rounded-2xl border border-[#E2EAF2] bg-[#EAF5FF] p-5 flex flex-col gap-2.5">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2 text-[#073B75]">
                   <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -118,7 +126,7 @@ export default function ContactSection() {
                   onClick={() =>
                     handleCopyAddress('company', COMPANY_CONTACT.companyOffice.address)
                   }
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#CBD5E1] text-[12px] font-semibold text-[#172B45] hover:bg-[#F4F8FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1266B3] transition-colors shrink-0 whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#CBD5E1] text-[12px] font-semibold text-[#172B45] hover:bg-[#F4F8FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1266B3] transition-colors shrink-0 whitespace-nowrap"
                 >
                   {copiedOffice === 'company' ? (
                     <>
@@ -139,7 +147,7 @@ export default function ContactSection() {
             </div>
 
             {/* Head Office */}
-            <div className="rounded-xl border border-[#E2EAF2] bg-[#F4F8FC] p-5 flex flex-col gap-2.5">
+            <div className="rounded-2xl border border-[#E2EAF2] bg-[#F4F8FC] p-5 flex flex-col gap-2.5">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2 text-[#073B75]">
                   <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -150,7 +158,7 @@ export default function ContactSection() {
                 <button
                   type="button"
                   onClick={() => handleCopyAddress('head', COMPANY_CONTACT.headOffice.address)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-[#CBD5E1] text-[12px] font-semibold text-[#172B45] hover:bg-[#F4F8FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1266B3] transition-colors shrink-0 whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#CBD5E1] text-[12px] font-semibold text-[#172B45] hover:bg-[#F4F8FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1266B3] transition-colors shrink-0 whitespace-nowrap"
                 >
                   {copiedOffice === 'head' ? (
                     <>
@@ -174,7 +182,7 @@ export default function ContactSection() {
           {/* Direct Phone & Email */}
           <div className="flex flex-col gap-4 pt-1">
             <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-lg bg-[#EAF5FF] text-[#1266B3] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#EAF5FF] text-[#1266B3] flex items-center justify-center shrink-0">
                 <Phone className="w-5 h-5" aria-hidden="true" />
               </div>
               <div className="flex flex-col gap-0.5">
@@ -193,7 +201,7 @@ export default function ContactSection() {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-lg bg-[#EAF5FF] text-[#1266B3] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#EAF5FF] text-[#1266B3] flex items-center justify-center shrink-0">
                 <Mail className="w-5 h-5" aria-hidden="true" />
               </div>
               <div className="flex flex-col gap-0.5">
@@ -220,7 +228,7 @@ export default function ContactSection() {
             id="inquiry-form"
             onSubmit={handleSubmit}
             noValidate
-            className="bg-white rounded-xl border border-[#E2EAF2] p-6 md:p-8 shadow-sm flex flex-col gap-6"
+            className="scroll-mt-28 bg-white rounded-2xl border border-[#E2EAF2] p-6 md:p-8 shadow-sm flex flex-col gap-6"
           >
             <div className="flex flex-col gap-1">
               <h3 className="font-[var(--font-display)] text-[20px] font-semibold text-[#172B45]">
@@ -240,7 +248,7 @@ export default function ContactSection() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Enter your full name"
-                  className="w-full px-4 py-3 rounded-lg bg-white text-[#172B45] border border-[#CBD5E1] placeholder:text-[#64748B] text-[15px] focus:border-[#1266B3] focus:ring-2 focus:ring-[#1266B3]/20 focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-white text-[#172B45] border border-[#CBD5E1] placeholder:text-[#64748B] text-[15px] focus:border-[#1266B3] focus:ring-2 focus:ring-[#1266B3]/20 focus:outline-none transition-colors"
                 />
               </label>
 
@@ -253,7 +261,7 @@ export default function ContactSection() {
                   value={organization}
                   onChange={(e) => setOrganization(e.target.value)}
                   placeholder="Company, hatchery, or farm name"
-                  className="w-full px-4 py-3 rounded-lg bg-white text-[#172B45] border border-[#CBD5E1] placeholder:text-[#64748B] text-[15px] focus:border-[#1266B3] focus:ring-2 focus:ring-[#1266B3]/20 focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-white text-[#172B45] border border-[#CBD5E1] placeholder:text-[#64748B] text-[15px] focus:border-[#1266B3] focus:ring-2 focus:ring-[#1266B3]/20 focus:outline-none transition-colors"
                 />
               </label>
             </div>
@@ -273,7 +281,7 @@ export default function ContactSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="w-full pl-10 pr-4 py-3 rounded-lg bg-white text-[#172B45] border border-[#CBD5E1] placeholder:text-[#64748B] text-[15px] focus:border-[#1266B3] focus:ring-2 focus:ring-[#1266B3]/20 focus:outline-none transition-colors"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl bg-white text-[#172B45] border border-[#CBD5E1] placeholder:text-[#64748B] text-[15px] focus:border-[#1266B3] focus:ring-2 focus:ring-[#1266B3]/20 focus:outline-none transition-colors"
                   />
                 </div>
               </label>
@@ -286,20 +294,24 @@ export default function ContactSection() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+880 1XXX-XXXXXX"
-                  className="w-full px-4 py-3 rounded-lg bg-white text-[#172B45] border border-[#CBD5E1] placeholder:text-[#64748B] text-[15px] focus:border-[#1266B3] focus:ring-2 focus:ring-[#1266B3]/20 focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-white text-[#172B45] border border-[#CBD5E1] placeholder:text-[#64748B] text-[15px] focus:border-[#1266B3] focus:ring-2 focus:ring-[#1266B3]/20 focus:outline-none transition-colors"
                 />
               </label>
             </div>
 
             <label className="flex flex-col gap-1.5 w-full">
-              <span className="text-[13px] font-semibold text-[#172B45]">Vaccine / Topic of Interest</span>
+              <span className="text-[13px] font-semibold text-[#172B45]">
+                Vaccine / Topic of Interest
+              </span>
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full px-4 py-3 rounded-lg bg-white text-[#172B45] border border-[#CBD5E1] text-[15px] focus:border-[#1266B3] focus:ring-2 focus:ring-[#1266B3]/20 focus:outline-none transition-colors"
+                className="w-full px-4 py-3 rounded-xl bg-white text-[#172B45] border border-[#CBD5E1] text-[15px] focus:border-[#1266B3] focus:ring-2 focus:ring-[#1266B3]/20 focus:outline-none transition-colors"
               >
                 <option value="General Inquiry">General Business / Distribution Inquiry</option>
-                <option value="Cold Chain & Storage Support">Cold Chain &amp; Storage Support</option>
+                <option value="Cold Chain & Storage Support">
+                  Cold Chain &amp; Storage Support
+                </option>
                 <option value="Investor Relations">Investor &amp; Growth Partnership</option>
                 {VACCINE_PRODUCTS.map((vaccine) => (
                   <option key={vaccine.id} value={vaccine.name}>
@@ -318,14 +330,14 @@ export default function ContactSection() {
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
                 placeholder="Tell us about the vaccines, dose quantities, cold-chain delivery district, or veterinary consultation you need..."
-                className="w-full px-4 py-3 rounded-lg bg-white text-[#172B45] border border-[#CBD5E1] placeholder:text-[#64748B] text-[15px] focus:border-[#1266B3] focus:ring-2 focus:ring-[#1266B3]/20 focus:outline-none transition-colors"
+                className="w-full px-4 py-3 rounded-xl bg-white text-[#172B45] border border-[#CBD5E1] placeholder:text-[#64748B] text-[15px] focus:border-[#1266B3] focus:ring-2 focus:ring-[#1266B3]/20 focus:outline-none transition-colors"
               />
             </label>
 
             {errorMsg && (
               <div
                 role="alert"
-                className="px-4 py-3 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] text-[14px] font-medium"
+                className="px-4 py-3 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] text-[14px] font-medium"
               >
                 {errorMsg}
               </div>
@@ -334,7 +346,7 @@ export default function ContactSection() {
             {confirmation && (
               <div
                 role="status"
-                className="px-4 py-3 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] text-[14px] font-medium"
+                className="px-4 py-3 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] text-[14px] font-medium"
               >
                 Thank you. Inquiry{' '}
                 <span className="font-semibold tabular-nums">{confirmation.referenceId}</span> (
@@ -346,7 +358,7 @@ export default function ContactSection() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#1266B3] text-white text-[15px] font-semibold hover:bg-[#073B75] disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1266B3] focus-visible:ring-offset-2 transition-colors duration-150 whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#1266B3] text-white text-[15px] font-semibold hover:bg-[#073B75] disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1266B3] focus-visible:ring-offset-2 transition-colors duration-150 whitespace-nowrap"
               >
                 <span>{submitting ? 'Submitting...' : 'Send Inquiry'}</span>
                 <Send className="w-4 h-4" aria-hidden="true" />

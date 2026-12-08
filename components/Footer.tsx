@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { ShieldPlus } from 'lucide-react';
 import { COMPANY_CONTACT, VACCINE_PRODUCTS } from '@/lib/vet-data';
 
@@ -11,14 +12,14 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Brand Info */}
           <div className="lg:col-span-4 flex flex-col gap-4">
-            <div className="flex items-center gap-3">
+            <Link href="/" className="inline-flex items-center gap-3 self-start">
               <div className="w-10 h-10 rounded-lg bg-[#1266B3] flex items-center justify-center text-white shrink-0">
                 <ShieldPlus className="w-5 h-5" aria-hidden="true" />
               </div>
               <span className="font-[var(--font-display)] text-[18px] font-semibold text-white">
                 {COMPANY_CONTACT.companyName}
               </span>
-            </div>
+            </Link>
             <p className="text-[14px] leading-[1.6] text-white/85 max-w-sm">
               Since 2000, enhancing animal health and well-being across Bangladesh with contemporary, affordable veterinary vaccines and strict +2°C to +8°C cold-chain integrity.
             </p>
@@ -29,34 +30,34 @@ export default function Footer() {
             <h4 className="text-[13px] font-semibold tracking-wider text-white/95">Navigation</h4>
             <ul className="flex flex-col gap-2">
               <li>
-                <a href="#top" className="text-[14px] text-white/80 hover:text-white transition-colors">
+                <Link href="/" className="text-[14px] text-white/80 hover:text-white transition-colors">
                   Home
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#about" className="text-[14px] text-white/80 hover:text-white transition-colors">
+                <Link href="/about" className="text-[14px] text-white/80 hover:text-white transition-colors">
                   About Us
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#leadership" className="text-[14px] text-white/80 hover:text-white transition-colors">
-                  Board &amp; CEO
-                </a>
+                <Link href="/leadership" className="text-[14px] text-white/80 hover:text-white transition-colors">
+                  Leadership
+                </Link>
               </li>
               <li>
-                <a href="#products" className="text-[14px] text-white/80 hover:text-white transition-colors">
+                <Link href="/products" className="text-[14px] text-white/80 hover:text-white transition-colors">
                   Products
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#supply-chain" className="text-[14px] text-white/80 hover:text-white transition-colors">
+                <Link href="/cold-chain" className="text-[14px] text-white/80 hover:text-white transition-colors">
                   Cold Chain
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#contact" className="text-[14px] text-white/80 hover:text-white transition-colors">
+                <Link href="/contact" className="text-[14px] text-white/80 hover:text-white transition-colors">
                   Contact
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -69,12 +70,12 @@ export default function Footer() {
             <ul className="flex flex-col gap-2">
               {featuredProducts.map((product) => (
                 <li key={product.id}>
-                  <a
-                    href="#products"
+                  <Link
+                    href="/products"
                     className="text-[14px] text-white/80 hover:text-white transition-colors"
                   >
                     {product.name.split(' — ')[0]}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -105,12 +106,12 @@ export default function Footer() {
             © 2026 SP Vet Care Limited. All rights reserved.
           </span>
           <div className="flex items-center gap-5">
-            <a href="#supply-chain" className="text-[14px] text-white/80 hover:text-white transition-colors">
+            <Link href="/cold-chain" className="text-[14px] text-white/80 hover:text-white transition-colors">
               Cold Chain (+2°C to +8°C)
-            </a>
-            <a href="#knowledge" className="text-[14px] text-white/80 hover:text-white transition-colors">
+            </Link>
+            <Link href="/cold-chain#knowledge" className="text-[14px] text-white/80 hover:text-white transition-colors">
               Technical Briefs
-            </a>
+            </Link>
           </div>
         </div>
       </div>

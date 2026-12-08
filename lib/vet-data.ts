@@ -6,6 +6,9 @@ import heroVetImg from '@/src/assets/images/hero_vet_specialist_1796726537132.jp
 import aboutLivestockImg from '@/src/assets/images/about_livestock_nutrition_1796726536596.jpg';
 import catNutritionImg from '@/src/assets/images/cat_animal_nutrition_1796726536559.jpg';
 import catHealthcareImg from '@/src/assets/images/cat_vet_healthcare_1796726536477.jpg';
+import coldChainFridgeImg from '@/src/assets/images/cold_chain_refrigeration.jpg';
+import poultryFlockHealthImg from '@/src/assets/images/poultry_flock_health.jpg';
+import dhakaCorporateOfficeImg from '@/src/assets/images/dhaka_corporate_office.jpg';
 
 export const IMAGES = {
   poultry: heroPoultryImg,
@@ -14,6 +17,9 @@ export const IMAGES = {
   aboutLivestock: aboutLivestockImg,
   nutrition: catNutritionImg,
   healthcare: catHealthcareImg,
+  coldChainFridge: coldChainFridgeImg,
+  poultryFlockHealth: poultryFlockHealthImg,
+  corporateOffice: dhakaCorporateOfficeImg,
 };
 
 export const COMPANY_CONTACT = {
@@ -67,8 +73,8 @@ export const HERO_SLIDES: HeroSlide[] = [
     kicker: 'National Vaccine Storage Standards',
     title: 'Precision Cold Chain Integrity at +5°C Optimal',
     desc: 'Purpose-built vaccine refrigerators and temperature-controlled transport safeguard vaccine potency from manufacture to the point of administration.',
-    image: heroVetImg,
-    alt: 'Veterinary animal health specialist inspecting commercial poultry biosecurity logs',
+    image: coldChainFridgeImg,
+    alt: 'Purpose-built pharmaceutical vaccine refrigerator displaying +5.0°C with sterile veterinary vaccine vials',
   },
   {
     id: 3,
@@ -273,6 +279,8 @@ export const VACCINE_PRODUCTS: VaccineProduct[] = [
     administration: 'Drinking water route using 10–20 ml per bird depending on age, season, and ambient temperature after brief water withdrawal.',
     dosage: '1 dose per bird uniformly distributed in clean drinking water.',
     storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
+    featuredImage: poultryFlockHealthImg,
+    featuredImageAlt: 'Veterinary specialist inspecting healthy poultry flock protected against Gumboro disease',
   },
   {
     id: 'vaiol-vac-fowl-pox',
@@ -289,6 +297,8 @@ export const VACCINE_PRODUCTS: VaccineProduct[] = [
     administration: 'Wing-web stab using the supplied applicator needle.',
     dosage: 'Reconstitute completely in diluent; pierce the wing cutaneous fold (use single needle for birds under 6 weeks).',
     storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
+    featuredImage: catHealthcareImg,
+    featuredImageAlt: 'Freeze-dried Fowl Pox vaccine vial with sterile diluent for wing-web administration',
   },
   {
     id: 'bio-marek-hvt',
@@ -305,6 +315,8 @@ export const VACCINE_PRODUCTS: VaccineProduct[] = [
     administration: 'Subcutaneous or intramuscular hatchery inoculation in the first days of life.',
     dosage: '1 reconstituted dose per day-old chick; house chicks in a clean, disinfected environment isolated from older birds for 2–3 weeks.',
     storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
+    featuredImage: heroVetImg,
+    featuredImageAlt: 'Hatchery biosecurity and day-old chick immunization monitoring',
   },
   {
     id: 'bio-vac-ndv-610',
@@ -321,6 +333,8 @@ export const VACCINE_PRODUCTS: VaccineProduct[] = [
     administration: 'Spray method (distilled water), oculonasal drop (1 drop in eye/nostril), or drinking water route.',
     dosage: '1 dose per bird following standard hatchery or farm respiratory vaccination protocols.',
     storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
+    featuredImage: poultryFlockHealthImg,
+    featuredImageAlt: 'Ventilated commercial poultry flock receiving low-reaction respiratory NDV protection',
   },
   {
     id: 'ol-vac-nd-ib',
@@ -341,6 +355,8 @@ export const VACCINE_PRODUCTS: VaccineProduct[] = [
     dosage: 'Recommended for breeder hens and layers at approximately 18 weeks of age following live priming against ND and IB.',
     storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
     note: 'Allow vaccine to reach room temperature before use. Shake vials well before and during use.',
+    featuredImage: coldChainFridgeImg,
+    featuredImageAlt: 'Temperature-controlled +5°C refrigerated storage of bivalent inactivated ND+IB vaccine vials',
   },
   {
     id: 'hg-gel-vac-3',
@@ -361,6 +377,8 @@ export const VACCINE_PRODUCTS: VaccineProduct[] = [
     dosage: '0.5 ml per bird: first vaccination at 4–5 weeks of age, followed by a booster dose at 16–18 weeks before start of lay.',
     storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
     note: 'Allow vaccine to reach room temperature before use. Shake vials well before and during use.',
+    featuredImage: catNutritionImg,
+    featuredImageAlt: 'Aluminium-hydroxide adsorbed Infectious Coryza vaccine laboratory batch',
   },
   {
     id: 'set-vac',
@@ -381,6 +399,8 @@ export const VACCINE_PRODUCTS: VaccineProduct[] = [
     dosage: '0.5 ml per pullet at 6–8 weeks of age, with a second vaccination administered between 14 and 16 weeks of age.',
     storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
     note: 'Allow vaccine to reach room temperature before use. Shake vials well before and during use.',
+    featuredImage: heroPoultryImg,
+    featuredImageAlt: 'Biosecure commercial layer pullet house protected against Salmonella infections',
   },
   {
     id: 'eds-vac',
@@ -398,6 +418,8 @@ export const VACCINE_PRODUCTS: VaccineProduct[] = [
     dosage: '0.5 ml per bird administered at least 3 weeks before the beginning of the laying period.',
     storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
     note: 'Allow vaccine to reach room temperature before use. Shake vials well before and during use.',
+    featuredImage: catHealthcareImg,
+    featuredImageAlt: 'Inactivated mineral-oil emulsion vaccine vials for Egg Drop Syndrome protection',
   },
   {
     id: 'gumb-vac',
@@ -415,6 +437,8 @@ export const VACCINE_PRODUCTS: VaccineProduct[] = [
     dosage: '0.5 ml per breeder hen at approximately 18 weeks of age.',
     storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
     note: 'Allow vaccine to reach room temperature before use. Shake vials well before and during use.',
+    featuredImage: coldChainFridgeImg,
+    featuredImageAlt: 'Precision +2°C to +8°C cold-chain vaccine vials for breeder maternal antibody transfer',
   },
   {
     id: 'myc-vac',
@@ -432,6 +456,8 @@ export const VACCINE_PRODUCTS: VaccineProduct[] = [
     dosage: '0.5 ml per bird: first vaccination at 10–12 weeks of age, booster dose 4 weeks before point of lay.',
     storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
     note: 'Allow vaccine to reach room temperature before use. Shake vials well before and during use.',
+    featuredImage: heroVetImg,
+    featuredImageAlt: 'Veterinary specialist verifying breeder flock Mycoplasma immunization records',
   },
 ];
 
@@ -552,8 +578,8 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
     title: 'Safe Vaccine Storage Management: Holding +2°C to +8°C Without Compromise',
     summary:
       'Why purpose-built vaccine refrigerators and +5°C optimal handling protect immunization outcomes at commercial farms.',
-    image: catHealthcareImg,
-    imageAlt: 'Sterile veterinary vaccine vials stored under controlled clinical temperature',
+    image: coldChainFridgeImg,
+    imageAlt: 'Purpose-built pharmaceutical vaccine refrigerator displaying +5.0°C with sterile veterinary vaccine vials',
     keyTakeaways: [
       'Maintain continuous storage and transport strictly within +2°C to +8°C, targeting +5°C optimal.',
       'Use purpose-built vaccine refrigerators rather than domestic units to avoid freezing or thermal drift.',

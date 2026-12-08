@@ -5,15 +5,20 @@ import React, { createContext, useContext, useState } from 'react';
 interface InquiryContextValue {
   selectedCategory: string;
   setSelectedCategory: (category: string) => void;
+  prefillNote: string;
+  setPrefillNote: (note: string) => void;
 }
 
 const InquiryContext = createContext<InquiryContextValue | undefined>(undefined);
 
 export function InquiryProvider({ children }: { children: React.ReactNode }) {
   const [selectedCategory, setSelectedCategory] = useState<string>('General Inquiry');
+  const [prefillNote, setPrefillNote] = useState<string>('');
 
   return (
-    <InquiryContext.Provider value={{ selectedCategory, setSelectedCategory }}>
+    <InquiryContext.Provider
+      value={{ selectedCategory, setSelectedCategory, prefillNote, setPrefillNote }}
+    >
       {children}
     </InquiryContext.Provider>
   );

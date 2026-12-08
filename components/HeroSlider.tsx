@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { HERO_SLIDES } from '@/lib/vet-data';
@@ -92,13 +93,13 @@ export default function HeroSlider() {
             </AnimatePresence>
 
             <div className="flex items-center gap-3 shrink-0">
-              <a
-                href="#products"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#1266B3] text-white text-[15px] font-semibold hover:bg-[#39A7E8] hover:text-[#061C35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-150 whitespace-nowrap shrink-0"
+              <Link
+                href="/products"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#1266B3] text-white text-[15px] font-semibold hover:bg-[#39A7E8] hover:text-[#061C35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-150 whitespace-nowrap shrink-0 shadow-md"
               >
                 <span>Explore Our Products</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
+              </Link>
             </div>
           </div>
 
