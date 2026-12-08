@@ -1,0 +1,6 @@
+{
+  "name": "SP Vet Care Limited",
+  "description": "Advancing animal health, veterinary healthcare, and livestock nutrition solutions across Bangladesh through scientific quality and dependable distribution.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
