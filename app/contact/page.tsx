@@ -4,6 +4,9 @@ import PageHero from '@/components/PageHero';
 import ContactSection from '@/components/ContactSection';
 import CompanyHighlights from '@/components/CompanyHighlights';
 import { COMPANY_CONTACT, IMAGES } from '@/lib/vet-data';
+import { getPublicVaccineProducts } from '@/lib/cms-queries';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Contact Us — Dhaka Offices, Vaccine Orders & Veterinary Support',
@@ -22,7 +25,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const products = await getPublicVaccineProducts();
+
   return (
     <>
       <PageHero
@@ -39,12 +44,12 @@ export default function ContactPage() {
         stats={[
           { value: '2', label: 'Dhaka Office Locations' },
           { value: '<24h', label: 'Business Day Response' },
-          { value: '13', label: 'Vaccines Available' },
+          { value: String(products.length), label: 'Vaccines Available' },
           { value: '+5°C', label: 'Cold-Chain Dispatch' },
         ]}
       />
 
-      <ContactSection />
+      <ContactSection products={products} />
       <CompanyHighlights />
     </>
   );

@@ -5,14 +5,19 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { HERO_SLIDES } from '@/lib/vet-data';
+import { HERO_SLIDES, type HeroSlide } from '@/lib/vet-data';
 
-export default function HeroSlider() {
+interface HeroSliderProps {
+  slides?: HeroSlide[];
+}
+
+export default function HeroSlider({ slides = HERO_SLIDES }: HeroSliderProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
-  const totalSlides = HERO_SLIDES.length;
+  const activeSlides = slides.length > 0 ? slides : HERO_SLIDES;
+  const totalSlides = activeSlides.length;
 
   const goToSlide = useCallback(
     (index: number) => {
@@ -29,7 +34,8 @@ export default function HeroSlider() {
     return () => window.clearInterval(timer);
   }, [isPaused, prefersReducedMotion, totalSlides]);
 
-  const activeSlide = HERO_SLIDES[currentSlide];
+  const safeIndex = currentSlide % totalSlides;
+  const activeSlide = activeSlides[safeIndex];
 
   return (
     <section
@@ -37,15 +43,15 @@ export default function HeroSlider() {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onKeyDown={(e) => {
-        if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
-        if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
+        if (e.key === 'ArrowLeft') goToSlide(safeIndex - 1);
+        if (e.key === 'ArrowRight') goToSlide(safeIndex + 1);
       }}
     >
       <div className="relative w-full overflow-hidden bg-[#073B75]">
         {/* Slides Container */}
         <div className="relative w-full h-[560px] md:h-[620px] overflow-hidden">
-          {HERO_SLIDES.map((slide, idx) => {
-            const isActive = idx === currentSlide;
+          {activeSlides.map((slide, idx) => {
+            const isActive = idx === safeIndex;
             return (
               <div
                 key={slide.id}
@@ -94,10 +100,10 @@ export default function HeroSlider() {
 
             <div className="flex items-center gap-3 shrink-0">
               <Link
-                href="/products"
+                href={activeSlide.ctaHref || '/products'}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#1266B3] text-white text-[15px] font-semibold hover:bg-[#39A7E8] hover:text-[#061C35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-150 whitespace-nowrap shrink-0 shadow-md"
               >
-                <span>Explore Our Products</span>
+                <span>{activeSlide.ctaLabel || 'Explore Our Products'}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
@@ -107,7 +113,7 @@ export default function HeroSlider() {
           <div className="absolute top-24 right-5 md:top-24 md:right-8 flex items-center gap-2 z-20">
             <button
               type="button"
-              onClick={() => goToSlide(currentSlide - 1)}
+              onClick={() => goToSlide(safeIndex - 1)}
               aria-label="Previous slide"
               className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white/95 text-[#172B45] border border-[#E2EAF2] shadow-sm hover:bg-[#EAF5FF] hover:text-[#1266B3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1266B3] transition-colors duration-150"
             >
@@ -115,7 +121,7 @@ export default function HeroSlider() {
             </button>
             <button
               type="button"
-              onClick={() => goToSlide(currentSlide + 1)}
+              onClick={() => goToSlide(safeIndex + 1)}
               aria-label="Next slide"
               className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white/95 text-[#172B45] border border-[#E2EAF2] shadow-sm hover:bg-[#EAF5FF] hover:text-[#1266B3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1266B3] transition-colors duration-150"
             >
@@ -128,8 +134,8 @@ export default function HeroSlider() {
         <div className="bg-white border-t border-[#E2EAF2]">
           <div className="max-w-7xl mx-auto px-5 md:px-8 py-3.5 flex items-center justify-between gap-4">
             <div className="flex items-center gap-2 overflow-x-auto" role="tablist" aria-label="Animal sectors">
-              {HERO_SLIDES.map((slide, idx) => {
-                const selected = idx === currentSlide;
+              {activeSlides.map((slide, idx) => {
+                const selected = idx === safeIndex;
                 return (
                   <button
                     key={slide.id}
@@ -149,7 +155,7 @@ export default function HeroSlider() {
               })}
             </div>
             <span className="text-[13px] font-semibold text-[#475569] tabular-nums shrink-0">
-              {String(currentSlide + 1).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
+              {String(safeIndex + 1).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
             </span>
           </div>
         </div>

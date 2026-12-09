@@ -44,7 +44,7 @@ export default function Navbar() {
       if (e.key === 'Escape') setMobileOpen(false);
     };
     const onResize = () => {
-      if (window.innerWidth >= 768) setMobileOpen(false);
+      if (window.innerWidth >= 1024) setMobileOpen(false);
     };
 
     window.addEventListener('keydown', onKeyDown);
@@ -56,6 +56,10 @@ export default function Navbar() {
       window.removeEventListener('resize', onResize);
     };
   }, [mobileOpen]);
+
+  if (pathname?.startsWith('/admin')) {
+    return null;
+  }
 
   return (
     <>
@@ -179,7 +183,6 @@ export default function Navbar() {
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             className="fixed inset-0 z-[60] h-dvh w-full lg:hidden bg-gradient-to-br from-[#061C35] via-[#073B75] to-[#0D4F94] text-white flex flex-col justify-between overflow-y-auto"
           >
-            {/* Ambient decorative glow */}
             <div
               aria-hidden="true"
               className="pointer-events-none fixed -top-24 -right-24 w-72 h-72 rounded-full bg-[#39A7E8]/20 blur-3xl"
@@ -189,7 +192,6 @@ export default function Navbar() {
               className="pointer-events-none fixed -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#1266B3]/30 blur-3xl"
             />
 
-            {/* Top Bar */}
             <div className="relative z-10 flex items-center justify-between px-5 h-[82px] border-b border-white/10 shrink-0">
               <Link
                 href="/"
@@ -214,7 +216,6 @@ export default function Navbar() {
               </button>
             </div>
 
-            {/* Center Navigation Links */}
             <nav
               aria-label="Mobile Navigation Links"
               className="relative z-10 flex-1 flex flex-col justify-center px-6 py-6 gap-1.5"
@@ -266,7 +267,6 @@ export default function Navbar() {
               })}
             </nav>
 
-            {/* Bottom CTA & Brand Note */}
             <div className="relative z-10 px-6 pb-8 pt-4 border-t border-white/10 flex flex-col gap-4 shrink-0">
               <Link
                 href="/contact"

@@ -5,6 +5,9 @@ import ColdChainSection from '@/components/ColdChainSection';
 import KnowledgeCenter from '@/components/KnowledgeCenter';
 import CtaBanner from '@/components/CtaBanner';
 import { IMAGES } from '@/lib/vet-data';
+import { getPublicKnowledgeArticles } from '@/lib/cms-queries';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Cold Chain System (+2°C to +8°C) — Vaccine Storage & Distribution Standards',
@@ -23,7 +26,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ColdChainPage() {
+export default async function ColdChainPage() {
+  const articles = await getPublicKnowledgeArticles();
+
   return (
     <>
       <PageHero
@@ -46,7 +51,7 @@ export default function ColdChainPage() {
       />
 
       <ColdChainSection showExtendedVisuals />
-      <KnowledgeCenter />
+      <KnowledgeCenter articles={articles} />
 
       <CtaBanner
         title="Coordinate Temperature-Controlled Vaccine Delivery to Your District."

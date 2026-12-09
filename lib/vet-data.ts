@@ -44,8 +44,10 @@ export interface HeroSlide {
   kicker: string;
   title: string;
   desc: string;
-  image: StaticImageData;
+  image: StaticImageData | string;
   alt: string;
+  ctaLabel?: string;
+  ctaHref?: string;
 }
 
 export const HERO_SLIDES: HeroSlide[] = [
@@ -197,7 +199,7 @@ export interface VaccineProduct {
   dosage: string;
   storage: string;
   note?: string;
-  featuredImage?: StaticImageData;
+  featuredImage?: StaticImageData | string;
   featuredImageAlt?: string;
 }
 
@@ -563,7 +565,7 @@ export interface KnowledgeArticle {
   readTime: string;
   title: string;
   summary: string;
-  image: StaticImageData;
+  image: StaticImageData | string;
   imageAlt: string;
   keyTakeaways: string[];
   bodyParagraphs: string[];

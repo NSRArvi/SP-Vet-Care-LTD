@@ -9,7 +9,13 @@ import { KNOWLEDGE_ARTICLES, type KnowledgeArticle } from '@/lib/vet-data';
 import MotionReveal from './MotionReveal';
 import { useInquiryCategory } from './InquiryContext';
 
-export default function KnowledgeCenter() {
+interface KnowledgeCenterProps {
+  articles?: KnowledgeArticle[];
+}
+
+export default function KnowledgeCenter({
+  articles = KNOWLEDGE_ARTICLES,
+}: KnowledgeCenterProps) {
   const router = useRouter();
   const { setSelectedCategory, setPrefillNote } = useInquiryCategory();
   const [activeArticle, setActiveArticle] = useState<KnowledgeArticle | null>(null);
@@ -45,7 +51,7 @@ export default function KnowledgeCenter() {
         </MotionReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-          {KNOWLEDGE_ARTICLES.map((article, idx) => (
+          {articles.map((article, idx) => (
             <MotionReveal key={article.id} delay={idx * 0.06} className="h-full">
               <article className="flex flex-col justify-between bg-white rounded-2xl border border-[#E2EAF2] overflow-hidden shadow-xs hover:border-[#1266B3] transition-colors duration-200 h-full">
                 <div>

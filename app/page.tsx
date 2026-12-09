@@ -10,6 +10,13 @@ import ColdChainSection from '@/components/ColdChainSection';
 import KnowledgeCenter from '@/components/KnowledgeCenter';
 import CtaBanner from '@/components/CtaBanner';
 import ContactSection from '@/components/ContactSection';
+import {
+  getPublicHeroSliders,
+  getPublicKnowledgeArticles,
+  getPublicVaccineProducts,
+} from '@/lib/cms-queries';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'SP Vet Care Limited — Advancing Animal Health Through Quality & Innovation',
@@ -28,19 +35,25 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [slides, products, articles] = await Promise.all([
+    getPublicHeroSliders(),
+    getPublicVaccineProducts(),
+    getPublicKnowledgeArticles(),
+  ]);
+
   return (
     <>
-      <HeroSlider />
+      <HeroSlider slides={slides} />
       <CompanyHighlights />
       <AboutSection ctaHref="/products" ctaLabel="Explore Our Vaccines" />
-      <ProductPortfolio limit={6} showViewAllLink />
+      <ProductPortfolio products={products} limit={6} showViewAllLink />
       <WhyChooseSection />
       <ColdChainSection showExploreLink />
       <LeadershipSection showLearnMoreLink />
-      <KnowledgeCenter />
+      <KnowledgeCenter articles={articles} />
       <CtaBanner />
-      <ContactSection />
+      <ContactSection products={products} />
     </>
   );
 }

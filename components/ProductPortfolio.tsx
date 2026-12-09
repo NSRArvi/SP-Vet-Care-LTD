@@ -11,18 +11,14 @@ import { filterVaccines, type VaccineFilter } from '@/lib/catalog-helpers';
 import MotionReveal from './MotionReveal';
 import { useInquiryCategory } from './InquiryContext';
 
-const FILTER_TABS: { id: VaccineFilter; label: string }[] = [
-  { id: 'all', label: 'All Vaccines (13)' },
-  { id: 'live', label: 'Live Attenuated (6)' },
-  { id: 'inactivated', label: 'Inactivated & Oil Emulsion (7)' },
-];
-
 interface ProductPortfolioProps {
+  products?: VaccineProduct[];
   limit?: number;
   showViewAllLink?: boolean;
 }
 
 export default function ProductPortfolio({
+  products = VACCINE_PRODUCTS,
   limit,
   showViewAllLink = false,
 }: ProductPortfolioProps) {
@@ -33,9 +29,19 @@ export default function ProductPortfolio({
   const [activeProduct, setActiveProduct] = useState<VaccineProduct | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
+  const filterTabs: { id: VaccineFilter; label: string }[] = useMemo(() => {
+    const liveCount = products.filter((p) => p.category === 'live').length;
+    const inactivatedCount = products.filter((p) => p.category === 'inactivated').length;
+    return [
+      { id: 'all', label: `All Vaccines (${products.length})` },
+      { id: 'live', label: `Live Attenuated (${liveCount})` },
+      { id: 'inactivated', label: `Inactivated & Oil Emulsion (${inactivatedCount})` },
+    ];
+  }, [products]);
+
   const filteredProducts = useMemo(
-    () => filterVaccines(VACCINE_PRODUCTS, filter, query),
-    [filter, query]
+    () => filterVaccines(products, filter, query),
+    [products, filter, query]
   );
 
   const visibleProducts = useMemo(
@@ -80,7 +86,7 @@ export default function ProductPortfolio({
               role="group"
               aria-label="Filter vaccine categories"
             >
-              {FILTER_TABS.map((tab) => {
+              {filterTabs.map((tab) => {
                 const isActive = filter === tab.id;
                 return (
                   <button
@@ -223,7 +229,7 @@ export default function ProductPortfolio({
               href="/products"
               className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#073B75] text-white text-[15px] font-semibold hover:bg-[#1266B3] shadow-sm transition-colors"
             >
-              <span>View All 13 Veterinary Vaccines</span>
+              <span>View All {products.length} Veterinary Vaccines</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>

@@ -2,12 +2,18 @@
 
 import React, { useEffect, useState } from 'react';
 import { Check, Copy, Mail, MapPin, Phone, Send } from 'lucide-react';
-import { COMPANY_CONTACT, VACCINE_PRODUCTS } from '@/lib/vet-data';
+import { COMPANY_CONTACT, VACCINE_PRODUCTS, type VaccineProduct } from '@/lib/vet-data';
 import { validateInquiryInput } from '@/lib/catalog-helpers';
 import { useInquiryCategory } from './InquiryContext';
 import MotionReveal from './MotionReveal';
 
-export default function ContactSection() {
+interface ContactSectionProps {
+  products?: VaccineProduct[];
+}
+
+export default function ContactSection({
+  products = VACCINE_PRODUCTS,
+}: ContactSectionProps) {
   const { selectedCategory, setSelectedCategory, prefillNote, setPrefillNote } =
     useInquiryCategory();
 
@@ -313,7 +319,7 @@ export default function ContactSection() {
                   Cold Chain &amp; Storage Support
                 </option>
                 <option value="Investor Relations">Investor &amp; Growth Partnership</option>
-                {VACCINE_PRODUCTS.map((vaccine) => (
+                {products.map((vaccine) => (
                   <option key={vaccine.id} value={vaccine.name}>
                     {vaccine.name}
                   </option>

@@ -1,9 +1,17 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ShieldPlus } from 'lucide-react';
 import { COMPANY_CONTACT, VACCINE_PRODUCTS } from '@/lib/vet-data';
 
 export default function Footer() {
+  const pathname = usePathname();
+  if (pathname?.startsWith('/admin')) {
+    return null;
+  }
+
   const featuredProducts = VACCINE_PRODUCTS.slice(0, 6);
 
   return (
@@ -111,6 +119,9 @@ export default function Footer() {
             </Link>
             <Link href="/cold-chain#knowledge" className="text-[14px] text-white/80 hover:text-white transition-colors">
               Technical Briefs
+            </Link>
+            <Link href="/admin" className="text-[14px] text-white/60 hover:text-white transition-colors">
+              Admin Portal
             </Link>
           </div>
         </div>
