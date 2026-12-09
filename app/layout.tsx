@@ -26,6 +26,10 @@ export const metadata: Metadata = {
   },
   description:
     'Dhaka-based veterinary vaccine manufacturer and cold-chain animal health enterprise delivering live attenuated and inactivated poultry vaccines (+2°C to +8°C) across Bangladesh since 2000.',
+  icons: {
+    icon: [{ url: '/favicon.ico', type: 'image/x-icon' }],
+    shortcut: ['/favicon.ico'],
+  },
   openGraph: {
     title: 'SP Vet Care Limited — Veterinary Vaccines & Cold-Chain Distribution in Bangladesh',
     description:

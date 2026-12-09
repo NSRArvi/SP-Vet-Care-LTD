@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -18,11 +19,11 @@ import {
   Plus,
   RefreshCw,
   Search,
-  ShieldPlus,
   Trash2,
   X,
 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
+import logoWhite from '@/src/assets/SP VET CARE LTD-Full white.png';
 import type {
   DbContactInquiry,
   DbHeroSlider,
@@ -81,14 +82,9 @@ export default function AdminDashboard({
   const [sliderModalOpen, setSliderModalOpen] = useState(false);
   const [editingSliderId, setEditingSliderId] = useState<number | null>(null);
   const [sliderForm, setSliderForm] = useState({
-    tab_label: '',
-    kicker: '',
-    title: '',
-    description: '',
     image_url: '',
+    mobile_image_url: '',
     image_alt: '',
-    cta_label: 'Explore Our Products',
-    cta_href: '/products',
     sort_order: 1,
     is_active: true,
   });
@@ -193,14 +189,9 @@ export default function AdminDashboard({
   const openCreateSlider = () => {
     setEditingSliderId(null);
     setSliderForm({
-      tab_label: '',
-      kicker: '',
-      title: '',
-      description: '',
       image_url: '',
+      mobile_image_url: '',
       image_alt: '',
-      cta_label: 'Explore Our Products',
-      cta_href: '/products',
       sort_order: sliders.length + 1,
       is_active: true,
     });
@@ -210,14 +201,9 @@ export default function AdminDashboard({
   const openEditSlider = (slider: DbHeroSlider) => {
     setEditingSliderId(slider.id);
     setSliderForm({
-      tab_label: slider.tab_label,
-      kicker: slider.kicker,
-      title: slider.title,
-      description: slider.description,
       image_url: slider.image_url,
+      mobile_image_url: slider.mobile_image_url || '',
       image_alt: slider.image_alt,
-      cta_label: slider.cta_label,
-      cta_href: slider.cta_href,
       sort_order: slider.sort_order,
       is_active: slider.is_active,
     });
@@ -227,20 +213,15 @@ export default function AdminDashboard({
   const handleSaveSlider = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!sliderForm.image_url.trim()) {
-      showNotice('error', 'Please upload a slider image to the Supabase bucket first.');
+      showNotice('error', 'Please upload the Desktop slider image to the Supabase bucket first.');
       return;
     }
     setSavingSlider(true);
     try {
       const payload = {
-        tab_label: sliderForm.tab_label.trim(),
-        kicker: sliderForm.kicker.trim(),
-        title: sliderForm.title.trim(),
-        description: sliderForm.description.trim(),
         image_url: sliderForm.image_url.trim(),
-        image_alt: sliderForm.image_alt.trim() || sliderForm.title.trim(),
-        cta_label: sliderForm.cta_label.trim() || 'Explore Our Products',
-        cta_href: sliderForm.cta_href.trim() || '/products',
+        mobile_image_url: sliderForm.mobile_image_url.trim() || null,
+        image_alt: sliderForm.image_alt.trim() || `Slide ${Number(sliderForm.sort_order) || 1}`,
         sort_order: Number(sliderForm.sort_order) || 0,
         is_active: sliderForm.is_active,
       };
@@ -251,11 +232,11 @@ export default function AdminDashboard({
           .update(payload)
           .eq('id', editingSliderId);
         if (error) throw error;
-        showNotice('success', 'Hero slider updated.');
+        showNotice('success', 'Hero slider image updated.');
       } else {
         const { error } = await supabase.from('hero_sliders').insert(payload);
         if (error) throw error;
-        showNotice('success', 'New hero slider created.');
+        showNotice('success', 'New hero slider image created.');
       }
 
       setSliderModalOpen(false);
@@ -276,12 +257,12 @@ export default function AdminDashboard({
       showNotice('error', error.message);
       return;
     }
-    showNotice('success', `Slider "${slider.tab_label}" ${!slider.is_active ? 'activated' : 'hidden'}.`);
+    showNotice('success', `Slide #${slider.sort_order} ${!slider.is_active ? 'activated' : 'hidden'}.`);
     await refreshAll();
   };
 
   const handleDeleteSlider = async (slider: DbHeroSlider) => {
-    if (!window.confirm(`Delete slider "${slider.title}"? This cannot be undone.`)) return;
+    if (!window.confirm(`Delete slide #${slider.sort_order}? This cannot be undone.`)) return;
     const { error } = await supabase.from('hero_sliders').delete().eq('id', slider.id);
     if (error) {
       showNotice('error', error.message);
@@ -630,13 +611,17 @@ export default function AdminDashboard({
       {/* Top Admin Header */}
       <header className="sticky top-0 z-40 bg-[#073B75] text-white border-b border-white/15 shadow-sm">
         <div className="max-w-7xl mx-auto px-5 md:px-8 h-18 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
-              <ShieldPlus className="w-5 h-5" aria-hidden="true" />
-            </div>
+          <div className="flex items-center gap-3.5 min-w-0">
+            <Image
+              src={logoWhite}
+              alt="SP Vet Care Limited"
+              priority
+              className="h-9 sm:h-10 w-auto object-contain shrink-0"
+            />
+            <span className="hidden sm:block h-7 w-px bg-white/20 shrink-0" aria-hidden="true" />
             <div className="flex flex-col min-w-0">
-              <span className="font-[var(--font-display)] text-[17px] font-bold tracking-tight truncate">
-                SP Vet Care Admin Portal
+              <span className="font-[var(--font-display)] text-[15px] sm:text-[16px] font-bold tracking-tight truncate">
+                Admin Portal
               </span>
               <span className="text-[12px] text-white/75 truncate">{adminEmail}</span>
             </div>
@@ -838,12 +823,12 @@ export default function AdminDashboard({
         {activeTab === 'sliders' && (
           <section className="bg-white rounded-3xl border border-[#E2EAF2] p-6 md:p-8 flex flex-col gap-6 shadow-2xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
+              <div className="flex flex-col gap-1">
                 <h2 className="font-[var(--font-display)] text-[22px] font-bold text-[#172B45]">
                   Homepage Hero Sliders
                 </h2>
                 <p className="text-[14px] text-[#475569]">
-                  Create, reorder, edit, or hide hero carousel slides displayed at the top of the homepage.
+                  Upload dedicated Desktop (<strong>1920 × 820 px</strong>) and Mobile (<strong>1080 × 1350 px</strong>) banners for each slide.
                 </p>
               </div>
               <button
@@ -867,49 +852,57 @@ export default function AdminDashboard({
                     key={slider.id}
                     className="rounded-2xl border border-[#E2EAF2] overflow-hidden flex flex-col justify-between bg-[#F4F8FC]/50"
                   >
-                    <div>
-                      <div className="relative aspect-[16/8] bg-[#073B75]">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={slider.image_url}
-                          alt={slider.image_alt || slider.title}
-                          className="w-full h-full object-cover"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#061C35]/80 via-transparent to-transparent" />
-                        <div className="absolute top-3 left-3 flex items-center gap-2">
-                          <span className="px-2.5 py-1 rounded-full bg-[#061C35]/80 backdrop-blur-md text-white text-[11px] font-semibold tabular-nums">
-                            #{slider.sort_order} · {slider.tab_label}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => handleToggleSliderActive(slider)}
-                            className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors ${
-                              slider.is_active
-                                ? 'bg-[#ECFDF5] text-[#065F46]'
-                                : 'bg-white/90 text-[#64748B]'
-                            }`}
-                          >
-                            {slider.is_active ? 'Active' : 'Hidden'}
-                          </button>
-                        </div>
+                    <div className="relative aspect-[16/8] bg-[#073B75]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={slider.image_url}
+                        alt={slider.image_alt || `Slide ${slider.sort_order}`}
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute top-3 left-3 flex flex-wrap items-center gap-2">
+                        <span className="px-2.5 py-1 rounded-full bg-[#061C35]/80 backdrop-blur-md text-white text-[11px] font-semibold tabular-nums">
+                          Slide #{slider.sort_order}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleToggleSliderActive(slider)}
+                          className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors ${
+                            slider.is_active
+                              ? 'bg-[#ECFDF5] text-[#065F46]'
+                              : 'bg-white/90 text-[#64748B]'
+                          }`}
+                        >
+                          {slider.is_active ? 'Active' : 'Hidden'}
+                        </button>
+                        <span
+                          className={`px-2.5 py-1 rounded-full text-[11px] font-semibold ${
+                            slider.mobile_image_url
+                              ? 'bg-[#EAF5FF] text-[#073B75]'
+                              : 'bg-amber-50 text-amber-800'
+                          }`}
+                        >
+                          {slider.mobile_image_url ? 'Desktop + Mobile Set' : 'Desktop Only'}
+                        </span>
                       </div>
 
-                      <div className="p-5 flex flex-col gap-2">
-                        <span className="text-[12px] font-semibold text-[#1266B3]">
-                          {slider.kicker}
-                        </span>
-                        <h3 className="font-[var(--font-display)] text-[18px] font-bold text-[#172B45]">
-                          {slider.title}
-                        </h3>
-                        <p className="text-[13px] leading-[1.55] text-[#475569] line-clamp-2">
-                          {slider.description}
-                        </p>
-                      </div>
+                      {slider.mobile_image_url && (
+                        <div
+                          title="Mobile Banner Preview (1080 × 1350)"
+                          className="absolute bottom-2.5 right-2.5 w-14 aspect-[4/5] rounded-lg overflow-hidden border-2 border-white shadow-md bg-[#061C35]"
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={slider.mobile_image_url}
+                            alt="Mobile version"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      )}
                     </div>
 
                     <div className="px-5 py-3.5 bg-white border-t border-[#E2EAF2] flex items-center justify-between gap-3">
                       <span className="text-[12px] text-[#64748B] truncate">
-                        CTA: {slider.cta_label} → {slider.cta_href}
+                        {slider.image_alt || `Slide #${slider.sort_order}`}
                       </span>
                       <div className="flex items-center gap-2 shrink-0">
                         <button
@@ -1377,94 +1370,44 @@ export default function AdminDashboard({
               </button>
             </div>
 
-            <form onSubmit={handleSaveSlider} className="p-6 overflow-y-auto flex flex-col gap-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label className="flex flex-col gap-1">
-                  <span className="text-[13px] font-semibold">Tab Selector Label</span>
-                  <input
-                    type="text"
-                    required
-                    value={sliderForm.tab_label}
-                    onChange={(e) => setSliderForm({ ...sliderForm, tab_label: e.target.value })}
-                    placeholder="e.g. Poultry Vaccines"
-                    className="px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-[14px]"
-                  />
-                </label>
-                <label className="flex flex-col gap-1">
-                  <span className="text-[13px] font-semibold">Eyebrow Kicker</span>
-                  <input
-                    type="text"
-                    required
-                    value={sliderForm.kicker}
-                    onChange={(e) => setSliderForm({ ...sliderForm, kicker: e.target.value })}
-                    placeholder="e.g. Serving Bangladesh Since 2000"
-                    className="px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-[14px]"
-                  />
-                </label>
+            <form onSubmit={handleSaveSlider} className="p-6 overflow-y-auto flex flex-col gap-5">
+              <div className="rounded-2xl bg-[#EAF5FF] border border-[#BFDBFE] px-4 py-3 text-[12px] leading-[1.55] text-[#073B75] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span>
+                  <strong>Desktop Screen (≥ 768px):</strong> 1920 × 820 px (Wide Landscape)
+                </span>
+                <span>
+                  <strong>Mobile Screen (&lt; 768px):</strong> 1080 × 1350 px (4:5 Portrait)
+                </span>
               </div>
 
-              <label className="flex flex-col gap-1">
-                <span className="text-[13px] font-semibold">Main Headline Title</span>
-                <input
-                  type="text"
-                  required
-                  value={sliderForm.title}
-                  onChange={(e) => setSliderForm({ ...sliderForm, title: e.target.value })}
-                  placeholder="Contemporary & Affordable Veterinary Vaccines"
-                  className="px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-[14px]"
-                />
-              </label>
-
-              <label className="flex flex-col gap-1">
-                <span className="text-[13px] font-semibold">Description</span>
-                <textarea
-                  rows={3}
-                  required
-                  value={sliderForm.description}
-                  onChange={(e) => setSliderForm({ ...sliderForm, description: e.target.value })}
-                  placeholder="Supporting veterinarians, breeders, and commercial farms..."
-                  className="px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-[14px]"
-                />
-              </label>
-
               <ImageUploader
-                folder="sliders"
-                label="Slider Image (Supabase Bucket)"
+                folder="sliders/desktop"
+                label="Desktop Slider Image"
+                recommendedSize="1920 × 820 px (Landscape)"
                 value={sliderForm.image_url}
                 onChange={(url) => setSliderForm({ ...sliderForm, image_url: url })}
               />
 
-              <label className="flex flex-col gap-1">
-                <span className="text-[13px] font-semibold">Image Alt Text</span>
-                <input
-                  type="text"
-                  value={sliderForm.image_alt}
-                  onChange={(e) => setSliderForm({ ...sliderForm, image_alt: e.target.value })}
-                  placeholder="Descriptive alt text for accessibility"
-                  className="px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-[14px]"
-                />
-              </label>
+              <ImageUploader
+                folder="sliders/mobile"
+                label="Mobile Slider Image"
+                recommendedSize="1080 × 1350 px (4:5 Portrait)"
+                value={sliderForm.mobile_image_url}
+                onChange={(url) => setSliderForm({ ...sliderForm, mobile_image_url: url })}
+              />
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <label className="flex flex-col gap-1">
-                  <span className="text-[13px] font-semibold">CTA Button Text</span>
+                <label className="sm:col-span-2 flex flex-col gap-1">
+                  <span className="text-[13px] font-semibold">Image Alt Text (Optional)</span>
                   <input
                     type="text"
-                    value={sliderForm.cta_label}
-                    onChange={(e) => setSliderForm({ ...sliderForm, cta_label: e.target.value })}
+                    value={sliderForm.image_alt}
+                    onChange={(e) => setSliderForm({ ...sliderForm, image_alt: e.target.value })}
+                    placeholder="Optional short accessibility description"
                     className="px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-[14px]"
                   />
                 </label>
-                <label className="flex flex-col gap-1">
-                  <span className="text-[13px] font-semibold">CTA Link</span>
-                  <input
-                    type="text"
-                    value={sliderForm.cta_href}
-                    onChange={(e) => setSliderForm({ ...sliderForm, cta_href: e.target.value })}
-                    placeholder="/products"
-                    className="px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] text-[14px]"
-                  />
-                </label>
+
                 <label className="flex flex-col gap-1">
                   <span className="text-[13px] font-semibold">Sort Order</span>
                   <input

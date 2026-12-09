@@ -1,10 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Eye, EyeOff, Loader2, Lock, Mail, ShieldPlus } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff, Loader2, Lock, Mail } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
+import logoMain from '@/src/assets/SP VET CARE LTD-Main Logo.png';
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -74,16 +76,19 @@ export default function AdminLoginPage() {
         </Link>
 
         <div className="bg-white rounded-3xl border border-[#E2EAF2] shadow-2xl overflow-hidden">
-          <div className="bg-[#F4F8FC] border-b border-[#E2EAF2] px-7 py-6 flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-[#073B75] text-white flex items-center justify-center shrink-0 shadow-xs">
-              <ShieldPlus className="w-6 h-6" aria-hidden="true" />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-[12px] font-semibold tracking-wide uppercase text-[#1266B3]">
+          <div className="bg-[#F4F8FC] border-b border-[#E2EAF2] px-7 py-6 flex items-center justify-between gap-4">
+            <Image
+              src={logoMain}
+              alt="SP Vet Care Limited"
+              priority
+              className="h-10 w-auto object-contain shrink-0"
+            />
+            <div className="flex flex-col text-right">
+              <span className="text-[11px] font-semibold tracking-wide uppercase text-[#1266B3]">
                 Protected Portal
               </span>
-              <h1 className="font-[var(--font-display)] text-[20px] font-bold text-[#172B45]">
-                SP Vet Care Admin Sign In
+              <h1 className="font-[var(--font-display)] text-[17px] font-bold text-[#172B45]">
+                Admin Sign In
               </h1>
             </div>
           </div>

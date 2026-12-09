@@ -40,50 +40,29 @@ export const COMPANY_CONTACT = {
 
 export interface HeroSlide {
   id: number;
-  tabLabel: string;
-  kicker: string;
-  title: string;
-  desc: string;
   image: StaticImageData | string;
+  mobileImage?: StaticImageData | string;
   alt: string;
-  ctaLabel?: string;
-  ctaHref?: string;
 }
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 0,
-    tabLabel: 'Poultry Vaccines',
-    kicker: 'Serving Bangladesh Since 2000',
-    title: 'Contemporary & Affordable Veterinary Vaccines',
-    desc: 'Established in the mid-2000s and operating as SP Vet Care Limited since 2017, delivering trusted live attenuated and inactivated poultry vaccines across Bangladesh.',
     image: heroPoultryImg,
     alt: 'Modern biosecure commercial poultry and layer hen house with automated feeding lines',
   },
   {
     id: 1,
-    tabLabel: 'Livestock Health',
-    kicker: 'Advancing Agricultural Growth',
-    title: 'Quality Animal Healthcare & Livestock Solutions',
-    desc: 'Supporting veterinarians, breeders, and commercial farms with reliable biologicals, medicines, and nutritional supplements tailored for local conditions.',
     image: heroDairyImg,
     alt: 'Healthy Holstein dairy cows inside a bright modern ventilated livestock barn',
   },
   {
     id: 2,
-    tabLabel: 'Cold Chain (+2°C to +8°C)',
-    kicker: 'National Vaccine Storage Standards',
-    title: 'Precision Cold Chain Integrity at +5°C Optimal',
-    desc: 'Purpose-built vaccine refrigerators and temperature-controlled transport safeguard vaccine potency from manufacture to the point of administration.',
     image: coldChainFridgeImg,
     alt: 'Purpose-built pharmaceutical vaccine refrigerator displaying +5.0°C with sterile veterinary vaccine vials',
   },
   {
     id: 3,
-    tabLabel: 'Research & Service',
-    kicker: 'Founded by Late Dr. Salimul Haque Siddique',
-    title: 'Dedicated Research, Production & Field Support',
-    desc: 'Backed by research laboratories, specialized production lines, and district-level sales and after-sales service for breeders and veterinarians.',
     image: aboutLivestockImg,
     alt: 'Veterinary specialist reviewing livestock health and feed quality inside a modern barn',
   },

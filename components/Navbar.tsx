@@ -1,10 +1,13 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowUpRight, Menu, ShieldPlus, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import logoWhite from '@/src/assets/SP VET CARE LTD-Full white.png';
+import logoMain from '@/src/assets/SP VET CARE LTD-Main Logo.png';
 
 export const NAV_LINKS = [
   { href: '/', label: 'Home' },
@@ -76,31 +79,24 @@ export default function Navbar() {
             scrolled ? 'h-[70px]' : 'h-[82px]'
           }`}
         >
-          {/* Zone 1: Brand Wordmark */}
+          {/* Zone 1: Brand Logo */}
           <Link
             href="/"
-            className={`inline-flex items-center gap-2.5 shrink-0 whitespace-nowrap rounded-full py-1 pr-2 focus-visible:outline-none focus-visible:ring-2 ${
+            aria-label="SP Vet Care Limited Home"
+            className={`inline-flex items-center shrink-0 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 ${
               scrolled
                 ? 'focus-visible:ring-[#1266B3]'
                 : 'focus-visible:ring-white'
             }`}
           >
-            <span
-              className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 ${
-                scrolled
-                  ? 'bg-[#073B75] text-white shadow-xs'
-                  : 'bg-white/15 backdrop-blur-md border border-white/25 text-white'
+            <Image
+              src={scrolled ? logoMain : logoWhite}
+              alt="SP Vet Care Limited"
+              priority
+              className={`w-auto object-contain transition-all duration-300 ${
+                scrolled ? 'h-10 sm:h-11' : 'h-11 sm:h-12 drop-shadow-xs'
               }`}
-            >
-              <ShieldPlus className="w-5 h-5" aria-hidden="true" />
-            </span>
-            <span
-              className={`font-[var(--font-display)] text-[18px] font-bold tracking-tight whitespace-nowrap shrink-0 transition-colors duration-300 ${
-                scrolled ? 'text-[#073B75]' : 'text-white drop-shadow-sm'
-              }`}
-            >
-              SP Vet Care Limited
-            </span>
+            />
           </Link>
 
           {/* Zone 2: Desktop Pill Navigation */}
@@ -195,15 +191,15 @@ export default function Navbar() {
             <div className="relative z-10 flex items-center justify-between px-5 h-[82px] border-b border-white/10 shrink-0">
               <Link
                 href="/"
+                aria-label="SP Vet Care Limited Home"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-full"
+                className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-lg py-1"
               >
-                <span className="w-9 h-9 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-white shrink-0">
-                  <ShieldPlus className="w-5 h-5" aria-hidden="true" />
-                </span>
-                <span className="font-[var(--font-display)] text-[18px] font-bold tracking-tight text-white">
-                  SP Vet Care Limited
-                </span>
+                <Image
+                  src={logoWhite}
+                  alt="SP Vet Care Limited"
+                  className="h-11 w-auto object-contain"
+                />
               </Link>
 
               <button

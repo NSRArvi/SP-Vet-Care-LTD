@@ -38,16 +38,11 @@ export async function getPublicHeroSliders(): Promise<HeroSlide[]> {
       return HERO_SLIDES;
     }
 
-    return (data as DbHeroSlider[]).map((row) => ({
+    return (data as DbHeroSlider[]).map((row, idx) => ({
       id: row.id,
-      tabLabel: row.tab_label,
-      kicker: row.kicker,
-      title: row.title,
-      desc: row.description,
       image: row.image_url,
-      alt: row.image_alt || row.title,
-      ctaLabel: row.cta_label || 'Explore Our Products',
-      ctaHref: row.cta_href || '/products',
+      mobileImage: row.mobile_image_url || undefined,
+      alt: row.image_alt || `SP Vet Care Limited Slide ${idx + 1}`,
     }));
   } catch {
     return HERO_SLIDES;

@@ -1,13 +1,8 @@
 export interface DbHeroSlider {
   id: number;
-  tab_label: string;
-  kicker: string;
-  title: string;
-  description: string;
   image_url: string;
+  mobile_image_url: string | null;
   image_alt: string;
-  cta_label: string;
-  cta_href: string;
   sort_order: number;
   is_active: boolean;
   created_at: string;

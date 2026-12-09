@@ -2,9 +2,8 @@
 
 import React, { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useReducedMotion } from 'motion/react';
 import { HERO_SLIDES, type HeroSlide } from '@/lib/vet-data';
 
 interface HeroSliderProps {
@@ -27,19 +26,19 @@ export default function HeroSlider({ slides = HERO_SLIDES }: HeroSliderProps) {
   );
 
   useEffect(() => {
-    if (isPaused || prefersReducedMotion) return;
+    if (isPaused || prefersReducedMotion || totalSlides <= 1) return;
     const timer = window.setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % totalSlides);
-    }, 6500);
+    }, 5500);
     return () => window.clearInterval(timer);
   }, [isPaused, prefersReducedMotion, totalSlides]);
 
   const safeIndex = currentSlide % totalSlides;
-  const activeSlide = activeSlides[safeIndex];
 
   return (
     <section
-      className="bg-white border-b border-[#E2EAF2]"
+      aria-label="Featured Visual Highlights"
+      className="bg-[#061C35] border-b border-[#E2EAF2]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onKeyDown={(e) => {
@@ -47,93 +46,109 @@ export default function HeroSlider({ slides = HERO_SLIDES }: HeroSliderProps) {
         if (e.key === 'ArrowRight') goToSlide(safeIndex + 1);
       }}
     >
-      <div className="relative w-full overflow-hidden bg-[#073B75]">
-        {/* Slides Container */}
-        <div className="relative w-full h-[560px] md:h-[620px] overflow-hidden">
-          {activeSlides.map((slide, idx) => {
-            const isActive = idx === safeIndex;
-            return (
-              <div
-                key={slide.id}
-                aria-hidden={!isActive}
-                className={`absolute inset-0 transition-opacity duration-300 ease-out ${
-                  isActive ? 'opacity-100 z-[1]' : 'opacity-0 z-0 pointer-events-none'
-                }`}
-              >
+      {/* 64% viewport height on mobile (matching 1080x1350 4:5 portrait) & 72–78% on desktop (1920x820 landscape) */}
+      <div className="relative w-full h-[64dvh] min-h-[450px] md:h-[72dvh] md:min-h-[560px] lg:h-[78dvh] max-h-[820px] overflow-hidden bg-[#061C35]">
+        {activeSlides.map((slide, idx) => {
+          const isActive = idx === safeIndex;
+          return (
+            <div
+              key={slide.id}
+              aria-hidden={!isActive}
+              className={`absolute inset-0 transition-opacity duration-500 ease-out ${
+                isActive ? 'opacity-100 z-[1]' : 'opacity-0 z-0 pointer-events-none'
+              }`}
+            >
+              {/* DESKTOP IMAGE (>= 768px) */}
+              <div className="hidden md:block absolute inset-0">
                 <Image
                   src={slide.image}
-                  alt={slide.alt}
+                  alt={slide.alt || `Slide ${idx + 1}`}
                   fill
                   priority={idx === 0}
                   sizes="100vw"
                   referrerPolicy="no-referrer"
-                  className="object-cover"
+                  className="object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#073B75]/95 via-[#073B75]/55 to-transparent" />
-                <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#061C35]/60 via-[#061C35]/25 to-transparent" />
               </div>
-            );
-          })}
 
-          {/* Overlay Caption & Primary CTA */}
-          <div className="absolute inset-x-0 bottom-0 z-10 max-w-7xl mx-auto px-5 md:px-8 pb-10 md:pb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeSlide.id}
-                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-col gap-3 max-w-2xl"
-              >
-                <p className="text-[13px] font-semibold tracking-wide text-white/95 drop-shadow-sm">
-                  {activeSlide.kicker}
-                </p>
-                <h1 className="font-[var(--font-display)] text-[clamp(2rem,4vw,3.25rem)] leading-[1.12] tracking-tight font-bold text-white text-balance">
-                  {activeSlide.title}
-                </h1>
-                <p className="text-[16px] md:text-[18px] leading-[1.6] text-white/90 max-w-prose">
-                  {activeSlide.desc}
-                </p>
-              </motion.div>
-            </AnimatePresence>
-
-            <div className="flex items-center gap-3 shrink-0">
-              <Link
-                href={activeSlide.ctaHref || '/products'}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#1266B3] text-white text-[15px] font-semibold hover:bg-[#39A7E8] hover:text-[#061C35] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors duration-150 whitespace-nowrap shrink-0 shadow-md"
-              >
-                <span>{activeSlide.ctaLabel || 'Explore Our Products'}</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
+              {/* MOBILE IMAGE (< 768px) */}
+              {slide.mobileImage ? (
+                <div className="md:hidden absolute inset-0">
+                  <Image
+                    src={slide.mobileImage}
+                    alt={slide.alt || `Slide ${idx + 1}`}
+                    fill
+                    priority={idx === 0}
+                    sizes="100vw"
+                    referrerPolicy="no-referrer"
+                    className="object-cover object-center"
+                  />
+                </div>
+              ) : (
+                /* Fallback when a slide only has a desktop banner uploaded */
+                <div className="md:hidden absolute inset-0">
+                  <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+                    <Image
+                      src={slide.image}
+                      alt=""
+                      fill
+                      priority={idx === 0}
+                      sizes="100vw"
+                      referrerPolicy="no-referrer"
+                      className="object-cover object-center scale-115 blur-xl brightness-[0.8] saturate-125"
+                    />
+                  </div>
+                  <div className="relative z-[2] w-full h-full pt-16 pb-9 flex items-center justify-center">
+                    <Image
+                      src={slide.image}
+                      alt={slide.alt || `Slide ${idx + 1}`}
+                      width={1920}
+                      height={1080}
+                      priority={idx === 0}
+                      sizes="100vw"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-auto max-h-full object-contain drop-shadow-md block"
+                    />
+                  </div>
+                </div>
+              )}
             </div>
-          </div>
+          );
+        })}
 
-          {/* Slider Controls (Prev / Next) */}
-          <div className="absolute top-24 right-5 md:top-24 md:right-8 flex items-center gap-2 z-20">
+        {/* Subtle top gradient scrim so transparent white navbar stays crisp at scroll 0 */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#061C35]/55 via-[#061C35]/20 to-transparent z-10"
+        />
+
+        {/* Prev / Next Controls */}
+        {totalSlides > 1 && (
+          <>
             <button
               type="button"
               onClick={() => goToSlide(safeIndex - 1)}
               aria-label="Previous slide"
-              className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white/95 text-[#172B45] border border-[#E2EAF2] shadow-sm hover:bg-[#EAF5FF] hover:text-[#1266B3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1266B3] transition-colors duration-150"
+              className="absolute left-3 sm:left-4 md:left-7 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-full bg-black/30 hover:bg-black/50 backdrop-blur-md text-white border border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors"
             >
-              <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+              <ChevronLeft className="w-4 h-4 md:w-5 md:h-5" aria-hidden="true" />
             </button>
+
             <button
               type="button"
               onClick={() => goToSlide(safeIndex + 1)}
               aria-label="Next slide"
-              className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white/95 text-[#172B45] border border-[#E2EAF2] shadow-sm hover:bg-[#EAF5FF] hover:text-[#1266B3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1266B3] transition-colors duration-150"
+              className="absolute right-3 sm:right-4 md:right-7 top-1/2 -translate-y-1/2 z-20 inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-full bg-black/30 hover:bg-black/50 backdrop-blur-md text-white border border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors"
             >
-              <ChevronRight className="w-5 h-5" aria-hidden="true" />
+              <ChevronRight className="w-4 h-4 md:w-5 md:h-5" aria-hidden="true" />
             </button>
-          </div>
-        </div>
 
-        {/* Bottom Slide Selector Bar */}
-        <div className="bg-white border-t border-[#E2EAF2]">
-          <div className="max-w-7xl mx-auto px-5 md:px-8 py-3.5 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2 overflow-x-auto" role="tablist" aria-label="Animal sectors">
+            {/* Minimal Dot Indicators */}
+            <div
+              className="absolute bottom-3.5 sm:bottom-4 md:bottom-5 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full bg-black/30 backdrop-blur-md border border-white/20"
+              role="tablist"
+              aria-label="Slide indicators"
+            >
               {activeSlides.map((slide, idx) => {
                 const selected = idx === safeIndex;
                 return (
@@ -142,23 +157,17 @@ export default function HeroSlider({ slides = HERO_SLIDES }: HeroSliderProps) {
                     type="button"
                     role="tab"
                     aria-selected={selected}
+                    aria-label={`Go to slide ${idx + 1}`}
                     onClick={() => goToSlide(idx)}
-                    className={`px-4 py-2 rounded-lg text-[13px] font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1266B3] ${
-                      selected
-                        ? 'bg-[#1266B3] text-white'
-                        : 'bg-[#EAF5FF] text-[#172B45] hover:bg-[#E2EAF2]'
+                    className={`h-2 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                      selected ? 'w-6 sm:w-7 bg-white' : 'w-2 bg-white/55 hover:bg-white/85'
                     }`}
-                  >
-                    {slide.tabLabel}
-                  </button>
+                  />
                 );
               })}
             </div>
-            <span className="text-[13px] font-semibold text-[#475569] tabular-nums shrink-0">
-              {String(safeIndex + 1).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
-            </span>
-          </div>
-        </div>
+          </>
+        )}
       </div>
     </section>
   );

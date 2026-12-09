@@ -5,8 +5,9 @@ import { CheckCircle2, ImagePlus, Loader2, Trash2, Upload } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 
 interface ImageUploaderProps {
-  folder: 'sliders' | 'products' | 'articles';
+  folder: 'sliders' | 'sliders/desktop' | 'sliders/mobile' | 'products' | 'articles';
   label?: string;
+  recommendedSize?: string;
   value: string;
   onChange: (url: string) => void;
 }
@@ -14,6 +15,7 @@ interface ImageUploaderProps {
 export default function ImageUploader({
   folder,
   label = 'Upload Image (Supabase Storage)',
+  recommendedSize,
   value,
   onChange,
 }: ImageUploaderProps) {
@@ -21,6 +23,8 @@ export default function ImageUploader({
   const [uploading, setUploading] = useState(false);
   const [dragActive, setDragActive] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
+
+  const isMobilePreview = folder === 'sliders/mobile';
 
   const uploadFile = async (file: File) => {
     setUploadError(null);
@@ -91,8 +95,15 @@ export default function ImageUploader({
 
   return (
     <div className="flex flex-col gap-2.5">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-[13px] font-semibold text-[#172B45]">{label}</span>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[13px] font-semibold text-[#172B45]">{label}</span>
+          {recommendedSize && (
+            <span className="px-2.5 py-0.5 rounded-full bg-[#EAF5FF] border border-[#BFDBFE] text-[11px] font-semibold text-[#073B75]">
+              Size: {recommendedSize}
+            </span>
+          )}
+        </div>
         <span className="text-[11px] font-medium text-[#64748B]">
           Bucket: <code className="text-[#073B75] font-semibold">media/{folder}</code> · Max 5 MB
         </span>
@@ -108,18 +119,25 @@ export default function ImageUploader({
 
       {value ? (
         <div className="rounded-2xl border border-[#CBD5E1] bg-[#F4F8FC] p-3 flex flex-col sm:flex-row sm:items-center gap-4">
-          <div className="relative w-full sm:w-44 aspect-[16/10] rounded-xl overflow-hidden border border-[#E2EAF2] bg-white shrink-0">
+          <div
+            className={`relative rounded-xl overflow-hidden border border-[#E2EAF2] bg-white shrink-0 ${
+              isMobilePreview ? 'w-24 aspect-[4/5]' : 'w-full sm:w-44 aspect-[16/10]'
+            }`}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={value} alt="Uploaded preview" className="w-full h-full object-cover" />
           </div>
 
-          <div className="flex-1 min-w-0 flex flex-col gap-2.5">
+          <div className="flex-1 min-w-0 flex flex-col gap-2">
             <div className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#065F46]">
               <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Stored in Supabase Bucket</span>
             </div>
+            {recommendedSize && (
+              <span className="text-[12px] text-[#475569]">Recommended: {recommendedSize}</span>
+            )}
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 pt-0.5">
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
@@ -173,13 +191,13 @@ export default function ImageUploader({
             setDragActive(false);
           }}
           onDrop={handleDrop}
-          className={`rounded-2xl border-2 border-dashed p-7 text-center flex flex-col items-center justify-center gap-2.5 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1266B3] ${
+          className={`rounded-2xl border-2 border-dashed p-6 text-center flex flex-col items-center justify-center gap-2 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1266B3] ${
             dragActive
               ? 'border-[#1266B3] bg-[#EAF5FF]'
               : 'border-[#CBD5E1] bg-[#F4F8FC] hover:border-[#1266B3] hover:bg-[#EAF5FF]/50'
           }`}
         >
-          <div className="w-11 h-11 rounded-2xl bg-white border border-[#E2EAF2] text-[#1266B3] flex items-center justify-center shadow-2xs">
+          <div className="w-10 h-10 rounded-2xl bg-white border border-[#E2EAF2] text-[#1266B3] flex items-center justify-center shadow-2xs">
             {uploading ? (
               <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
             ) : (
@@ -192,6 +210,11 @@ export default function ImageUploader({
                 ? 'Uploading image to Supabase bucket...'
                 : 'Click to choose an image or drag & drop here'}
             </span>
+            {recommendedSize && (
+              <span className="text-[12px] font-semibold text-[#1266B3]">
+                Recommended resolution: {recommendedSize}
+              </span>
+            )}
             <span className="text-[12px] text-[#64748B]">
               JPG, PNG, WebP, or AVIF (up to 5 MB) — uploaded directly to Supabase Storage
             </span>
