@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, CheckCircle2, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { KNOWLEDGE_ARTICLES, type KnowledgeArticle } from '@/lib/vet-data';
+import { type KnowledgeArticle } from '@/lib/vet-data';
 import MotionReveal from './MotionReveal';
 import { useInquiryCategory } from './InquiryContext';
 
@@ -14,7 +14,7 @@ interface KnowledgeCenterProps {
 }
 
 export default function KnowledgeCenter({
-  articles = KNOWLEDGE_ARTICLES,
+  articles = [],
 }: KnowledgeCenterProps) {
   const router = useRouter();
   const { setSelectedCategory, setPrefillNote } = useInquiryCategory();

@@ -3,13 +3,11 @@
 import React, { useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { ArrowRight, FlaskConical, Search, ShieldCheck, Thermometer, X } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { VACCINE_PRODUCTS, type VaccineProduct } from '@/lib/vet-data';
+import { ArrowRight, FlaskConical, Search, ShieldCheck } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
+import { type VaccineProduct } from '@/lib/vet-data';
 import { filterVaccines, type VaccineFilter } from '@/lib/catalog-helpers';
 import MotionReveal from './MotionReveal';
-import { useInquiryCategory } from './InquiryContext';
 
 interface ProductPortfolioProps {
   products?: VaccineProduct[];
@@ -18,15 +16,12 @@ interface ProductPortfolioProps {
 }
 
 export default function ProductPortfolio({
-  products = VACCINE_PRODUCTS,
+  products = [],
   limit,
   showViewAllLink = false,
 }: ProductPortfolioProps) {
-  const router = useRouter();
-  const { setSelectedCategory } = useInquiryCategory();
   const [filter, setFilter] = useState<VaccineFilter>('all');
   const [query, setQuery] = useState('');
-  const [activeProduct, setActiveProduct] = useState<VaccineProduct | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
   const filterTabs: { id: VaccineFilter; label: string }[] = useMemo(() => {
@@ -48,17 +43,6 @@ export default function ProductPortfolio({
     () => (limit && !query && filter === 'all' ? filteredProducts.slice(0, limit) : filteredProducts),
     [filteredProducts, limit, query, filter]
   );
-
-  const handleRequestInquiry = (productName: string) => {
-    setActiveProduct(null);
-    setSelectedCategory(productName);
-    const contactEl = document.getElementById('contact');
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      router.push('/contact#inquiry-form');
-    }
-  };
 
   return (
     <section id="products" className="scroll-mt-24 bg-[#EAF5FF] py-20 border-y border-[#E2EAF2]">
@@ -161,7 +145,10 @@ export default function ProductPortfolio({
               >
                 <div>
                   {product.featuredImage && (
-                    <div className="relative w-full aspect-[16/10] border-b border-[#E2EAF2] bg-[#F4F8FC] overflow-hidden">
+                    <Link
+                      href={`/products/${product.slug}`}
+                      className="block relative w-full aspect-[16/10] border-b border-[#E2EAF2] bg-[#F4F8FC] overflow-hidden"
+                    >
                       <Image
                         src={product.featuredImage}
                         alt={product.featuredImageAlt || product.name}
@@ -173,7 +160,7 @@ export default function ProductPortfolio({
                       <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#061C35]/80 backdrop-blur-md text-[11px] font-semibold text-white">
                         {product.categoryLabel}
                       </span>
-                    </div>
+                    </Link>
                   )}
 
                   <div className="p-6 flex flex-col gap-3">
@@ -196,7 +183,12 @@ export default function ProductPortfolio({
                     </div>
 
                     <h3 className="font-[var(--font-display)] text-[18px] leading-[1.35] font-semibold text-[#172B45]">
-                      {product.name}
+                      <Link
+                        href={`/products/${product.slug}`}
+                        className="hover:text-[#1266B3] transition-colors"
+                      >
+                        {product.name}
+                      </Link>
                     </h3>
 
                     <p className="text-[14px] leading-[1.6] text-[#475569]">
@@ -206,14 +198,13 @@ export default function ProductPortfolio({
                 </div>
 
                 <footer className="px-6 py-4 border-t border-[#E2EAF2] flex items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setActiveProduct(product)}
+                  <Link
+                    href={`/products/${product.slug}`}
                     className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#1266B3] hover:text-[#073B75] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1266B3] rounded-sm transition-colors duration-150 whitespace-nowrap"
                   >
                     <span>View Specifications</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
+                  </Link>
                   <span className="text-[12px] font-medium text-[#64748B] tabular-nums whitespace-nowrap">
                     +2°C to +8°C
                   </span>
@@ -235,147 +226,6 @@ export default function ProductPortfolio({
           </div>
         )}
       </div>
-
-      {/* Product Specification Modal */}
-      <AnimatePresence>
-        {activeProduct && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#073B75]/50 backdrop-blur-[2px]"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="product-modal-title"
-            onClick={() => setActiveProduct(null)}
-          >
-            <motion.div
-              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
-              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl bg-white rounded-2xl border border-[#E2EAF2] shadow-xl overflow-hidden max-h-[90vh] flex flex-col"
-            >
-              <div className="px-6 py-5 border-b border-[#E2EAF2] flex items-start justify-between gap-4">
-                <div className="flex flex-col gap-1">
-                  <div className="flex flex-wrap items-center gap-2 text-[12px] font-medium text-[#475569]">
-                    <span className="font-semibold text-[#1266B3]">
-                      {activeProduct.categoryLabel}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span className="tabular-nums">{activeProduct.dosePack}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{activeProduct.targetSpecies}</span>
-                  </div>
-                  <h3
-                    id="product-modal-title"
-                    className="font-[var(--font-display)] text-[22px] font-bold text-[#172B45]"
-                  >
-                    {activeProduct.name}
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setActiveProduct(null)}
-                  aria-label="Close product specification modal"
-                  className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#E2EAF2] text-[#475569] hover:text-[#172B45] hover:bg-[#F4F8FC] transition-colors shrink-0"
-                >
-                  <X className="w-5 h-5" aria-hidden="true" />
-                </button>
-              </div>
-
-              <div className="p-6 overflow-y-auto flex flex-col gap-5">
-                {activeProduct.featuredImage && (
-                  <div className="relative w-full aspect-[21/9] rounded-xl overflow-hidden border border-[#E2EAF2] bg-[#F4F8FC] shrink-0">
-                    <Image
-                      src={activeProduct.featuredImage}
-                      alt={activeProduct.featuredImageAlt || activeProduct.name}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 640px"
-                      referrerPolicy="no-referrer"
-                      className="object-cover"
-                    />
-                  </div>
-                )}
-
-                <div className="flex flex-col gap-1.5">
-                  <h4 className="text-[13px] font-semibold text-[#073B75]">Indications</h4>
-                  <p className="text-[15px] leading-[1.6] text-[#172B45]">
-                    {activeProduct.indications}
-                  </p>
-                </div>
-
-                <div className="flex flex-col gap-2 bg-[#F4F8FC] border border-[#E2EAF2] rounded-xl p-4">
-                  <h4 className="text-[13px] font-semibold text-[#073B75]">
-                    Composition (Per Dose)
-                  </h4>
-                  <ul className="flex flex-col gap-1.5 text-[14px] text-[#172B45]">
-                    {activeProduct.composition.map((line) => (
-                      <li key={line} className="leading-[1.5]">
-                        • {line}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <h4 className="text-[13px] font-semibold text-[#073B75]">Properties</h4>
-                  <p className="text-[14px] leading-[1.65] text-[#334155]">
-                    {activeProduct.properties}
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="border border-[#E2EAF2] rounded-xl p-4 flex flex-col gap-1">
-                    <h4 className="text-[13px] font-semibold text-[#073B75]">Administration</h4>
-                    <p className="text-[14px] leading-[1.55] text-[#334155]">
-                      {activeProduct.administration}
-                    </p>
-                  </div>
-                  <div className="border border-[#E2EAF2] rounded-xl p-4 flex flex-col gap-1">
-                    <h4 className="text-[13px] font-semibold text-[#073B75]">Dosage</h4>
-                    <p className="text-[14px] leading-[1.55] text-[#334155]">
-                      {activeProduct.dosage}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="bg-[#EAF5FF] border border-[#E2EAF2] rounded-xl p-4 flex items-start gap-3">
-                  <Thermometer
-                    className="w-5 h-5 text-[#1266B3] shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <div className="flex flex-col gap-1">
-                    <span className="text-[13px] font-semibold text-[#073B75]">
-                      Cold Chain Storage &amp; Handling
-                    </span>
-                    <p className="text-[14px] text-[#172B45]">{activeProduct.storage}</p>
-                    {activeProduct.note && (
-                      <p className="text-[13px] text-[#334155]">{activeProduct.note}</p>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              <div className="px-6 py-4 bg-[#F4F8FC] border-t border-[#E2EAF2] flex flex-wrap items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={() => setActiveProduct(null)}
-                  className="px-5 py-2.5 rounded-full border border-[#CBD5E1] bg-white text-[14px] font-semibold text-[#172B45] hover:bg-[#F4F8FC] transition-colors"
-                >
-                  Close
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleRequestInquiry(activeProduct.name)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1266B3] text-white text-[14px] font-semibold hover:bg-[#073B75] transition-colors"
-                >
-                  <span>Request Product Inquiry</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }

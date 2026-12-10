@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Check, Copy, Mail, MapPin, Phone, Send } from 'lucide-react';
-import { COMPANY_CONTACT, VACCINE_PRODUCTS, type VaccineProduct } from '@/lib/vet-data';
+import { COMPANY_CONTACT, type VaccineProduct } from '@/lib/vet-data';
 import { validateInquiryInput } from '@/lib/catalog-helpers';
 import { useInquiryCategory } from './InquiryContext';
 import MotionReveal from './MotionReveal';
@@ -12,7 +12,7 @@ interface ContactSectionProps {
 }
 
 export default function ContactSection({
-  products = VACCINE_PRODUCTS,
+  products = [],
 }: ContactSectionProps) {
   const { selectedCategory, setSelectedCategory, prefillNote, setPrefillNote } =
     useInquiryCategory();
@@ -21,7 +21,7 @@ export default function ContactSection({
   const [organization, setOrganization] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [details, setDetails] = useState('');
+  const [details, setDetails] = useState(prefillNote);
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -30,13 +30,6 @@ export default function ContactSection({
     category: string;
   } | null>(null);
   const [copiedOffice, setCopiedOffice] = useState<'company' | 'head' | null>(null);
-
-  useEffect(() => {
-    if (prefillNote) {
-      setDetails((prev) => (prev.trim() ? prev : prefillNote));
-      setPrefillNote('');
-    }
-  }, [prefillNote, setPrefillNote]);
 
   const handleCopyAddress = async (key: 'company' | 'head', address: string) => {
     try {
@@ -94,6 +87,7 @@ export default function ContactSection({
       setEmail('');
       setPhone('');
       setDetails('');
+      setPrefillNote('');
     } catch {
       setErrorMsg('Network error while sending inquiry. Please try again shortly.');
     } finally {

@@ -4,15 +4,13 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ShieldPlus } from 'lucide-react';
-import { COMPANY_CONTACT, VACCINE_PRODUCTS } from '@/lib/vet-data';
+import { COMPANY_CONTACT } from '@/lib/vet-data';
 
 export default function Footer() {
   const pathname = usePathname();
   if (pathname?.startsWith('/admin')) {
     return null;
   }
-
-  const featuredProducts = VACCINE_PRODUCTS.slice(0, 6);
 
   return (
     <footer className="bg-[#073B75] text-white pt-16 pb-10">
@@ -70,22 +68,32 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Featured Vaccines */}
+          {/* Quick Actions */}
           <div className="lg:col-span-3 flex flex-col gap-3">
             <h4 className="text-[13px] font-semibold tracking-wider text-white/95">
-              Featured Vaccines
+              Vaccine Categories
             </h4>
             <ul className="flex flex-col gap-2">
-              {featuredProducts.map((product) => (
-                <li key={product.id}>
-                  <Link
-                    href="/products"
-                    className="text-[14px] text-white/80 hover:text-white transition-colors"
-                  >
-                    {product.name.split(' — ')[0]}
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link href="/products" className="text-[14px] text-white/80 hover:text-white transition-colors">
+                  All Poultry Vaccines
+                </Link>
+              </li>
+              <li>
+                <Link href="/products" className="text-[14px] text-white/80 hover:text-white transition-colors">
+                  Live Attenuated (SPF-Egg)
+                </Link>
+              </li>
+              <li>
+                <Link href="/products" className="text-[14px] text-white/80 hover:text-white transition-colors">
+                  Inactivated Oil Emulsion
+                </Link>
+              </li>
+              <li>
+                <Link href="/cold-chain" className="text-[14px] text-white/80 hover:text-white transition-colors">
+                  +2°C to +8°C Cold Chain
+                </Link>
+              </li>
             </ul>
           </div>
 

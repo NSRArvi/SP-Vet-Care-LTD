@@ -1,12 +1,5 @@
 import { createClient as createSupabaseJsClient } from '@supabase/supabase-js';
-import {
-  HERO_SLIDES,
-  KNOWLEDGE_ARTICLES,
-  VACCINE_PRODUCTS,
-  type HeroSlide,
-  type KnowledgeArticle,
-  type VaccineProduct,
-} from './vet-data';
+import type { HeroSlide, KnowledgeArticle, VaccineProduct } from './vet-data';
 import type { DbHeroSlider, DbKnowledgeArticle, DbVaccineProduct } from './cms-types';
 
 function createPublicReadClient() {
@@ -22,10 +15,39 @@ function createPublicReadClient() {
   });
 }
 
+function mapDbProductToVaccineProduct(row: DbVaccineProduct): VaccineProduct {
+  const gallery =
+    Array.isArray(row.images) && row.images.filter(Boolean).length > 0
+      ? row.images.filter(Boolean).slice(0, 3)
+      : row.image_url
+        ? [row.image_url]
+        : [];
+
+  return {
+    id: String(row.id),
+    slug: row.slug,
+    name: row.name,
+    category: row.category,
+    categoryLabel: row.category_label,
+    dosePack: row.dose_pack,
+    targetSpecies: row.target_species,
+    indications: row.indications,
+    composition: Array.isArray(row.composition) ? row.composition : [],
+    properties: row.properties,
+    administration: row.administration,
+    dosage: row.dosage,
+    storage: row.storage,
+    note: row.note ?? undefined,
+    images: gallery,
+    featuredImage: gallery[0] || row.image_url,
+    featuredImageAlt: row.image_alt || row.name,
+  };
+}
+
 export async function getPublicHeroSliders(): Promise<HeroSlide[]> {
   try {
     const supabase = createPublicReadClient();
-    if (!supabase) return HERO_SLIDES;
+    if (!supabase) return [];
 
     const { data, error } = await supabase
       .from('hero_sliders')
@@ -34,8 +56,8 @@ export async function getPublicHeroSliders(): Promise<HeroSlide[]> {
       .order('sort_order', { ascending: true })
       .order('id', { ascending: true });
 
-    if (error || !data || data.length === 0) {
-      return HERO_SLIDES;
+    if (error || !data) {
+      return [];
     }
 
     return (data as DbHeroSlider[]).map((row, idx) => ({
@@ -45,14 +67,14 @@ export async function getPublicHeroSliders(): Promise<HeroSlide[]> {
       alt: row.image_alt || `SP Vet Care Limited Slide ${idx + 1}`,
     }));
   } catch {
-    return HERO_SLIDES;
+    return [];
   }
 }
 
 export async function getPublicVaccineProducts(): Promise<VaccineProduct[]> {
   try {
     const supabase = createPublicReadClient();
-    if (!supabase) return VACCINE_PRODUCTS;
+    if (!supabase) return [];
 
     const { data, error } = await supabase
       .from('vaccine_products')
@@ -61,37 +83,62 @@ export async function getPublicVaccineProducts(): Promise<VaccineProduct[]> {
       .order('sort_order', { ascending: true })
       .order('id', { ascending: true });
 
-    if (error || !data || data.length === 0) {
-      return VACCINE_PRODUCTS;
+    if (error || !data) {
+      return [];
     }
 
-    return (data as DbVaccineProduct[]).map((row) => ({
-      id: String(row.id),
-      slug: row.slug,
-      name: row.name,
-      category: row.category,
-      categoryLabel: row.category_label,
-      dosePack: row.dose_pack,
-      targetSpecies: row.target_species,
-      indications: row.indications,
-      composition: Array.isArray(row.composition) ? row.composition : [],
-      properties: row.properties,
-      administration: row.administration,
-      dosage: row.dosage,
-      storage: row.storage,
-      note: row.note ?? undefined,
-      featuredImage: row.image_url,
-      featuredImageAlt: row.image_alt || row.name,
-    }));
+    return (data as DbVaccineProduct[]).map(mapDbProductToVaccineProduct);
   } catch {
-    return VACCINE_PRODUCTS;
+    return [];
+  }
+}
+
+export async function getPublicVaccineProductBySlug(slug: string): Promise<{
+  product: VaccineProduct | null;
+  relatedProducts: VaccineProduct[];
+}> {
+  try {
+    const supabase = createPublicReadClient();
+    if (!supabase) return { product: null, relatedProducts: [] };
+
+    const { data: row, error } = await supabase
+      .from('vaccine_products')
+      .select('*')
+      .eq('slug', slug)
+      .eq('is_active', true)
+      .maybeSingle();
+
+    if (error || !row) {
+      return { product: null, relatedProducts: [] };
+    }
+
+    const product = mapDbProductToVaccineProduct(row as DbVaccineProduct);
+
+    const { data: othersData } = await supabase
+      .from('vaccine_products')
+      .select('*')
+      .eq('is_active', true)
+      .neq('slug', slug)
+      .order('sort_order', { ascending: true })
+      .order('id', { ascending: true });
+
+    const allOthers = ((othersData as DbVaccineProduct[]) ?? []).map(mapDbProductToVaccineProduct);
+
+    // Prioritize same category (e.g., Live Attenuated with Live Attenuated), then fill up to 4
+    const sameCategory = allOthers.filter((p) => p.category === product.category);
+    const otherCategory = allOthers.filter((p) => p.category !== product.category);
+    const relatedProducts = [...sameCategory, ...otherCategory].slice(0, 4);
+
+    return { product, relatedProducts };
+  } catch {
+    return { product: null, relatedProducts: [] };
   }
 }
 
 export async function getPublicKnowledgeArticles(): Promise<KnowledgeArticle[]> {
   try {
     const supabase = createPublicReadClient();
-    if (!supabase) return KNOWLEDGE_ARTICLES;
+    if (!supabase) return [];
 
     const { data, error } = await supabase
       .from('knowledge_articles')
@@ -100,8 +147,8 @@ export async function getPublicKnowledgeArticles(): Promise<KnowledgeArticle[]> 
       .order('sort_order', { ascending: true })
       .order('published_at', { ascending: false });
 
-    if (error || !data || data.length === 0) {
-      return KNOWLEDGE_ARTICLES;
+    if (error || !data) {
+      return [];
     }
 
     return (data as DbKnowledgeArticle[]).map((row) => ({
@@ -117,6 +164,6 @@ export async function getPublicKnowledgeArticles(): Promise<KnowledgeArticle[]> 
       bodyParagraphs: Array.isArray(row.body_paragraphs) ? row.body_paragraphs : [],
     }));
   } catch {
-    return KNOWLEDGE_ARTICLES;
+    return [];
   }
 }

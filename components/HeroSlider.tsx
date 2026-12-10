@@ -4,18 +4,18 @@ import React, { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
-import { HERO_SLIDES, type HeroSlide } from '@/lib/vet-data';
+import { type HeroSlide } from '@/lib/vet-data';
 
 interface HeroSliderProps {
   slides?: HeroSlide[];
 }
 
-export default function HeroSlider({ slides = HERO_SLIDES }: HeroSliderProps) {
+export default function HeroSlider({ slides = [] }: HeroSliderProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
-  const activeSlides = slides.length > 0 ? slides : HERO_SLIDES;
+  const activeSlides = slides;
   const totalSlides = activeSlides.length;
 
   const goToSlide = useCallback(
@@ -33,7 +33,11 @@ export default function HeroSlider({ slides = HERO_SLIDES }: HeroSliderProps) {
     return () => window.clearInterval(timer);
   }, [isPaused, prefersReducedMotion, totalSlides]);
 
-  const safeIndex = currentSlide % totalSlides;
+  const safeIndex = totalSlides > 0 ? currentSlide % totalSlides : 0;
+
+  if (totalSlides === 0) {
+    return null;
+  }
 
   return (
     <section

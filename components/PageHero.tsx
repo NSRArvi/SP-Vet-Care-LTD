@@ -43,14 +43,14 @@ export default function PageHero({
           referrerPolicy="no-referrer"
           className="object-cover object-center"
         />
-        {/* Primary directional scrim for crisp typography & right-side image visibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#061C35]/85 via-[#073B75]/58 to-[#073B75]/20" />
+        {/* Primary directional scrim for crisp typography & clear background image visibility */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#061C35]/72 via-[#073B75]/45 to-[#073B75]/15" />
         {/* Top scrim for transparent fixed Navbar legibility at scroll 0 */}
-        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#061C35]/65 via-[#061C35]/25 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#061C35]/50 via-[#061C35]/20 to-transparent" />
       </div>
 
-      {/* Hero Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-5 md:px-8 pt-32 pb-16 md:pt-40 md:pb-20 flex flex-col gap-8">
+      {/* Compact Hero Content */}
+      <div className="relative z-10 max-w-7xl mx-auto px-5 md:px-8 pt-28 pb-10 md:pt-32 md:pb-12 flex flex-col gap-5">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] font-medium text-white/80">
           <Link
@@ -71,11 +71,11 @@ export default function PageHero({
               {eyebrow}
             </span>
 
-            <h1 className="font-[var(--font-display)] text-[clamp(2rem,4.2vw,3.35rem)] leading-[1.12] tracking-tight font-bold text-white text-balance">
+            <h1 className="font-[var(--font-display)] text-[clamp(1.75rem,3.6vw,2.75rem)] leading-[1.15] tracking-tight font-bold text-white text-balance drop-shadow-xs">
               {title}
             </h1>
 
-            <p className="text-[16px] md:text-[18px] leading-[1.65] text-white/90 max-w-2xl">
+            <p className="text-[15px] md:text-[17px] leading-[1.6] text-white/95 max-w-2xl drop-shadow-2xs">
               {description}
             </p>
 

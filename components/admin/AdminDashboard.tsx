@@ -31,6 +31,7 @@ import type {
   DbVaccineProduct,
 } from '@/lib/cms-types';
 import ImageUploader from './ImageUploader';
+import MultiImageUploader from './MultiImageUploader';
 
 type AdminTab = 'sliders' | 'products' | 'articles' | 'inquiries';
 
@@ -107,7 +108,7 @@ export default function AdminDashboard({
     dosage: '',
     storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
     note: '',
-    image_url: '',
+    images: [] as string[],
     image_alt: '',
     sort_order: 1,
     is_active: true,
@@ -289,7 +290,7 @@ export default function AdminDashboard({
       dosage: '',
       storage: 'Store in a refrigerator at +2°C to +8°C (avoid freezing).',
       note: '',
-      image_url: '',
+      images: [],
       image_alt: '',
       sort_order: products.length + 1,
       is_active: true,
@@ -298,6 +299,13 @@ export default function AdminDashboard({
   };
 
   const openEditProduct = (product: DbVaccineProduct) => {
+    const existingImages =
+      Array.isArray(product.images) && product.images.filter(Boolean).length > 0
+        ? product.images.filter(Boolean).slice(0, 3)
+        : product.image_url
+          ? [product.image_url]
+          : [];
+
     setEditingProductId(product.id);
     setProductForm({
       name: product.name,
@@ -313,7 +321,7 @@ export default function AdminDashboard({
       dosage: product.dosage,
       storage: product.storage,
       note: product.note || '',
-      image_url: product.image_url,
+      images: existingImages,
       image_alt: product.image_alt,
       sort_order: product.sort_order,
       is_active: product.is_active,
@@ -323,8 +331,9 @@ export default function AdminDashboard({
 
   const handleSaveProduct = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!productForm.image_url.trim()) {
-      showNotice('error', 'Please upload a product image to the Supabase bucket first.');
+    const cleanedImages = productForm.images.map((u) => u.trim()).filter(Boolean).slice(0, 3);
+    if (cleanedImages.length === 0) {
+      showNotice('error', 'Please upload at least 1 product image (up to 3) to the Supabase bucket.');
       return;
     }
     setSavingProduct(true);
@@ -350,7 +359,8 @@ export default function AdminDashboard({
         dosage: productForm.dosage.trim(),
         storage: productForm.storage.trim(),
         note: productForm.note.trim() || null,
-        image_url: productForm.image_url.trim(),
+        image_url: cleanedImages[0],
+        images: cleanedImages,
         image_alt: productForm.image_alt.trim() || productForm.name.trim(),
         sort_order: Number(productForm.sort_order) || 0,
         is_active: productForm.is_active,
@@ -786,15 +796,15 @@ export default function AdminDashboard({
         </div>
 
         {/* Navigation Pill Bar */}
-        <div className="flex flex-wrap items-center gap-2 bg-white p-1.5 rounded-full border border-[#E2EAF2] self-start">
+        <div className="grid grid-cols-2 sm:inline-flex sm:flex-nowrap items-center gap-1.5 bg-white p-1.5 rounded-2xl sm:rounded-full border border-[#E2EAF2] w-full sm:w-auto sm:self-start">
           {(
             [
               { id: 'sliders', label: 'Hero Sliders', icon: Images },
               { id: 'products', label: 'Vaccine Products', icon: Package },
-              { id: 'articles', label: 'News / Blogs / Knowledge', icon: FileText },
+              { id: 'articles', label: 'News / Blogs', icon: FileText },
               {
                 id: 'inquiries',
-                label: `Contact Inquiries${newInquiriesCount ? ` (${newInquiriesCount})` : ''}`,
+                label: `Inquiries${newInquiriesCount ? ` (${newInquiriesCount})` : ''}`,
                 icon: Inbox,
               },
             ] as const
@@ -806,14 +816,14 @@ export default function AdminDashboard({
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold transition-all ${
+                className={`inline-flex items-center justify-center sm:justify-start gap-2 px-3 sm:px-4 py-2.5 sm:py-2 rounded-xl sm:rounded-full text-[13px] font-semibold transition-all whitespace-nowrap ${
                   selected
                     ? 'bg-[#073B75] text-white shadow-xs'
                     : 'text-[#475569] hover:text-[#172B45] hover:bg-[#F4F8FC]'
                 }`}
               >
-                <Icon className="w-4 h-4" aria-hidden="true" />
-                <span>{tab.label}</span>
+                <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span className="truncate">{tab.label}</span>
               </button>
             );
           })}
@@ -933,7 +943,7 @@ export default function AdminDashboard({
         {/* ================= TAB 2: PRODUCTS ================= */}
         {activeTab === 'products' && (
           <section className="bg-white rounded-3xl border border-[#E2EAF2] p-6 md:p-8 flex flex-col gap-6 shadow-2xs">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex flex-col justify-between gap-4">
               <div>
                 <h2 className="font-[var(--font-display)] text-[22px] font-bold text-[#172B45]">
                   Veterinary Vaccine Products ({products.length})
@@ -982,7 +992,7 @@ export default function AdminDashboard({
                       <div className="relative aspect-[16/9] bg-[#F4F8FC] border-b border-[#E2EAF2]">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={product.image_url}
+                          src={product.images?.[0] || product.image_url}
                           alt={product.image_alt || product.name}
                           className="w-full h-full object-cover"
                         />
@@ -990,17 +1000,22 @@ export default function AdminDashboard({
                           <span className="px-2.5 py-1 rounded-full bg-[#061C35]/80 backdrop-blur-md text-white text-[11px] font-semibold">
                             {product.category_label}
                           </span>
-                          <button
-                            type="button"
-                            onClick={() => handleToggleProductActive(product)}
-                            className={`px-2.5 py-1 rounded-full text-[11px] font-semibold ${
-                              product.is_active
-                                ? 'bg-[#ECFDF5] text-[#065F46]'
-                                : 'bg-white/90 text-[#64748B]'
-                            }`}
-                          >
-                            {product.is_active ? 'Published' : 'Hidden'}
-                          </button>
+                          <div className="flex items-center gap-1.5">
+                            <span className="px-2 py-0.5 rounded-full bg-white/90 text-[#073B75] text-[10px] font-bold tabular-nums">
+                              {Math.max(1, product.images?.filter(Boolean).length || 1)}/3 img
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => handleToggleProductActive(product)}
+                              className={`px-2.5 py-1 rounded-full text-[11px] font-semibold ${
+                                product.is_active
+                                  ? 'bg-[#ECFDF5] text-[#065F46]'
+                                  : 'bg-white/90 text-[#64748B]'
+                              }`}
+                            >
+                              {product.is_active ? 'Published' : 'Hidden'}
+                            </button>
+                          </div>
                         </div>
                       </div>
 
@@ -1654,11 +1669,12 @@ export default function AdminDashboard({
                 </label>
               </div>
 
-              <ImageUploader
+              <MultiImageUploader
                 folder="products"
-                label="Product Image (Supabase Bucket)"
-                value={productForm.image_url}
-                onChange={(url) => setProductForm({ ...productForm, image_url: url })}
+                label="Product Images — Box, Vials & Leaflet (Max 3)"
+                maxImages={3}
+                values={productForm.images}
+                onChange={(urls) => setProductForm({ ...productForm, images: urls })}
               />
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">

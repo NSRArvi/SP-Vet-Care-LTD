@@ -25,6 +25,7 @@ export interface DbVaccineProduct {
   storage: string;
   note: string | null;
   image_url: string;
+  images: string[];
   image_alt: string;
   sort_order: number;
   is_active: boolean;
