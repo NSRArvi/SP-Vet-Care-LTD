@@ -4,24 +4,27 @@ import Link from 'next/link';
 import { ArrowRight, Award, Quote, ShieldCheck } from 'lucide-react';
 import MotionReveal from './MotionReveal';
 import { BOARD_OF_DIRECTORS, CEO_MESSAGE, IMAGES } from '@/lib/vet-data';
+import parvinSultanaImg from '@/src/assets/images/Leadership/Parvin Sultana - Chief Executive Officer (CEO).jpg';
+import mustafijurRahmanImg from '@/src/assets/images/Leadership/Mustafijur Rahman - Director.jpg';
+import kamrulHasanImg from '@/src/assets/images/Leadership/Kamrul Hasan - Director.jpg';
 
 const DIRECTOR_VISUALS: Record<
   string,
   { image: StaticImageData; alt: string; pillarLabel: string }
 > = {
   'parvin-sultana': {
-    image: IMAGES.corporateOffice,
-    alt: 'SP Vet Care Limited Dhaka corporate leadership headquarters',
+    image: parvinSultanaImg,
+    alt: 'Parvin Sultana — Chief Executive Officer (CEO), SP Vet Care Limited',
     pillarLabel: 'Corporate Strategy & Expansion',
   },
   'mustafijur-rahman': {
-    image: IMAGES.nutrition,
-    alt: 'Veterinary vaccine regulatory quality control and laboratory governance',
+    image: mustafijurRahmanImg,
+    alt: 'Mustafijur Rahman — Director, SP Vet Care Limited',
     pillarLabel: 'Governance & Quality Compliance',
   },
   'kamrul-hasan': {
-    image: IMAGES.coldChainFridge,
-    alt: 'Temperature-controlled +5°C cold-chain vaccine distribution infrastructure',
+    image: kamrulHasanImg,
+    alt: 'Kamrul Hasan — Director, SP Vet Care Limited',
     pillarLabel: 'Supply Chain & Breeder Network',
   },
 };
@@ -75,34 +78,30 @@ export default function LeadershipSection({
             return (
               <MotionReveal key={member.id} delay={idx * 0.06} className="h-full">
                 <article className="bg-white rounded-2xl border border-[#E2EAF2] overflow-hidden shadow-xs flex flex-col h-full hover:border-[#1266B3]/50 transition-colors">
-                  <div className="relative w-full h-40 bg-[#073B75]">
+                  <div className="relative w-full h-64 bg-[#073B75]">
                     <Image
                       src={visual.image}
                       alt={visual.alt}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
                       referrerPolicy="no-referrer"
-                      className="object-cover"
+                      className="object-cover object-top"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#061C35]/85 via-[#073B75]/35 to-transparent" />
-                    <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[11px] font-semibold text-white">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#061C35]/70 via-transparent to-transparent" />
+                    <span className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-[#061C35]/75 backdrop-blur-md border border-white/25 text-[11px] font-semibold text-white">
                       {visual.pillarLabel}
                     </span>
                   </div>
 
-                  <div className="px-6 pb-6 pt-0 flex flex-col gap-4 flex-1">
-                    <div className="-mt-7 relative z-10 flex items-end justify-between gap-3">
-                      <div className="w-14 h-14 rounded-2xl bg-[#073B75] ring-4 ring-white text-white font-[var(--font-display)] text-[17px] font-bold flex items-center justify-center shrink-0 shadow-sm">
-                        {member.initials}
+                  <div className="p-6 flex flex-col gap-3 flex-1">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex flex-col gap-0.5">
+                        <h3 className="font-[var(--font-display)] text-[19px] font-bold text-[#172B45]">
+                          {member.name}
+                        </h3>
+                        <span className="text-[13px] font-semibold text-[#1266B3]">{member.role}</span>
                       </div>
-                      <ShieldCheck className="w-5 h-5 text-[#1266B3] mb-1" aria-hidden="true" />
-                    </div>
-
-                    <div className="flex flex-col gap-0.5">
-                      <h3 className="font-[var(--font-display)] text-[19px] font-bold text-[#172B45]">
-                        {member.name}
-                      </h3>
-                      <span className="text-[13px] font-semibold text-[#1266B3]">{member.role}</span>
+                      <ShieldCheck className="w-5 h-5 text-[#1266B3] shrink-0 mt-0.5" aria-hidden="true" />
                     </div>
 
                     <p className="text-[14px] leading-[1.6] text-[#475569] pt-3 border-t border-[#E2EAF2]">

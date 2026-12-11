@@ -40,7 +40,7 @@ export const COMPANY_CONTACT = {
     shortArea: 'Baridhara Corner Point, Joarsahara',
     address: '80/Ka, Baridhara Corner Point, Joarsahara, Dhaka',
   },
-  phones: ['029830440', '01719782623'],
+  phones: ['+880 2-8411144', '01720-385178'],
   emails: ['spvetcarelimited17@gmail.com', 'info@spvetbd.com'],
 };
 
